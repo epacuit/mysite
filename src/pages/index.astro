@@ -22,7 +22,7 @@ const frontPagePubs = publications
 // Helper to get the appropriate link based on frontpage_data settings
 function getPubLink(pub) {
   if (!pub.frontmatter.frontpage_data) return null;
-  
+
   const data = pub.frontmatter.frontpage_data[0]; // Assuming single entry
   if (data.use_publisher_link && pub.frontmatter.publisherlink) {
     return pub.frontmatter.publisherlink;
@@ -52,10 +52,10 @@ function getPubLink(pub) {
               University of Maryland
             </a><br>
             <a href="mailto:epacuit@umd.edu" class="text-blue-600 hover:underline">epacuit@umd.edu</a><br>
-            Office: 1103A Skinner Hall 
+            Office: 1103A Skinner Hall
             (<a href="http://www.philosophy.umd.edu/contact" rel="noopener noreferrer" target="_blank" class="text-blue-600 hover:underline">directions</a>)
           </p>
-          
+
           <p>
             <a href="https://scholar.google.com/citations?user=oR62gFkAAAAJ" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Google Scholar</a>
             <span class="mx-2">•</span>
@@ -82,7 +82,7 @@ function getPubLink(pub) {
 <div class="mb-12">
 	<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
 	  <!-- Better Choices -->
-	  <a href="https://betterchoices.vote" target="_blank" rel="noopener noreferrer" 
+	  <a href="https://betterchoices.vote" target="_blank" rel="noopener noreferrer"
 		 class="group bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow duration-200">
 		<div class="flex flex-col items-center text-center">
 		  <div class="w-32 h-16 mb-4 flex items-center justify-center">
@@ -92,9 +92,9 @@ function getPubLink(pub) {
 		  <p class="text-sm text-gray-600">Learn how Consensus Choice Voting will improve our elections!</p>
 		</div>
 	  </a>
-  
+
 	  <!-- Stable Voting -->
-	  <a href="https://stablevoting.org" target="_blank" rel="noopener noreferrer" 
+	  <a href="https://stablevoting.org" target="_blank" rel="noopener noreferrer"
 		 class="group bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow duration-200">
 		<div class="flex flex-col items-center text-center">
 		  <div class="w-32 h-16 mb-4 flex items-center justify-center">
@@ -104,9 +104,9 @@ function getPubLink(pub) {
 		  <p class="text-sm text-gray-600">Create and run polls for your organization or group.</p>
 		</div>
 	  </a>
-  
+
 	  <!-- pref_voting -->
-	  <a href="https://pref-voting.readthedocs.io/" target="_blank" rel="noopener noreferrer" 
+	  <a href="https://pref-voting.readthedocs.io/" target="_blank" rel="noopener noreferrer"
 		 class="group bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-shadow duration-200">
 		<div class="flex flex-col items-center text-center">
 		  <div class="w-32 h-16 mb-4 flex items-center justify-center">
@@ -125,11 +125,11 @@ function getPubLink(pub) {
 		</div>
 	  </a>
 	</div>
-  </div>  
+  </div>
 
 
 	<!-- Two columns on desktop, stacked on mobile -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">		  
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
 		 <div>
         <h2 class="text-3xl font-bold mb-4">Recent Publications</h2>
         <div class="space-y-3">
@@ -137,7 +137,7 @@ function getPubLink(pub) {
             frontPagePubs.map((pub) => {
               const link = getPubLink(pub);
               const data = pub.frontmatter.frontpage_data?.[0];
-              
+
               return (
                 <div class="text-gray-700">
                   {link ? (
@@ -180,12 +180,13 @@ function getPubLink(pub) {
 			</div>
 
     </div>
-    
+
     <!-- Bio -->
     <div>
       <h2 class="text-3xl font-bold mb-4">Short Bio</h2>
       <p class="text-gray-700 leading-relaxed">
-        Eric Pacuit is a professor in the Department of Philosophy at the University of Maryland. Prior to coming to Maryland, Eric did his graduate work at the City University of New York Graduate Center in Computer Science, and was a postdoctoral researcher at the Institute for Logic, Language and Computation at the University of Amsterdam and in the Departments of Philosophy and Computer Science at Stanford University. Eric's primary research interests are in logic (especially modal logic), social choice theory, game theory, formal and social epistemology, and problems that arise in AI and ethics. His research has been funded by the Natural Science Foundation and a Vidi grant from the Dutch science foundation (NWO).
+        Eric Pacuit is a professor in the Department of Philosophy at the University of Maryland, where he directs the B.A. in Human-Centered Artificial Intelligence and is an affiliate of the AI Interdisciplinary Institute at Maryland (AIM). Prior to coming to Maryland, Eric did his graduate work at the City University of New York Graduate Center in Computer Science, and was a postdoctoral researcher at the Institute for Logic, Language and Computation at the University of Amsterdam and in the Departments of Philosophy and Computer Science at Stanford University. Eric's primary research interests are in logic (especially modal logic), social choice theory (especially voting theory), game theory, formal and social epistemology, and the philosophical foundations of artificial intelligence. His research has been funded by the National Science Foundation and a Vidi grant from the Dutch science foundation (NWO). He is also a founding board member of Better Choices for Democracy (<a href="http://betterchoices.vote" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">betterchoices.vote</a>).
+
       </p>
     </div>
   </div>
