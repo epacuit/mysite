@@ -5,11 +5,11 @@ course_number: HCAI 400/PHPE 308M/PHIL 408Q
 level: Undergraduate
 current_semester: Spring 2027
 website:
-  - sem: Fall 2025
-    www:  https://umd.instructure.com/courses/1391244
+  - sem: Spring 2027
+    www:  https://umd.instructure.com/courses/1420203
 syllabus:
-  - sem: Fall 2025
-    file:  ./syl-fairness.pdf
+  - sem:
+    file:
 comment:
 past_semesters:
   - sem: Fall 2025
