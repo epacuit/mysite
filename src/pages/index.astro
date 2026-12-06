@@ -123,21 +123,31 @@ const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md'
             {frontPagePubs.map((pub) => {
               const link = getHomepageLink(pub);
               const data = pub.frontmatter.frontpage_data?.[0];
+              const title = pub.frontmatter.title.trimEnd();
+              const lastWordStart = title.search(/\S+$/u);
 
               return (
                 <li class="leading-snug">
                   {link ? (
                     <a href={link} target="_blank" rel="noopener noreferrer" class="entry-title text-blue-700 hover:underline">
-                      {pub.frontmatter.title}
-                      {data?.icon === 'pdf' && <span class="text-sm ml-1">(PDF)</span>}
-                      {data?.icon === 'link' && (
-                        <svg aria-hidden="true" class="w-3.5 h-3.5 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                        </svg>
-                      )}
+                      {data?.icon === 'link' || data?.icon === 'pdf' ? (
+                        <>
+                          {title.slice(0, lastWordStart)}
+                          <span class="whitespace-nowrap">
+                            {title.slice(lastWordStart)}
+                            {data.icon === 'pdf' ? (
+                              <span class="text-sm">{' (PDF)'}</span>
+                            ) : (
+                              <svg aria-hidden="true" class="w-3.5 h-3.5 inline ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                              </svg>
+                            )}
+                          </span>
+                        </>
+                      ) : title}
                     </a>
                   ) : (
-                    <span class="entry-title">{pub.frontmatter.title}</span>
+                    <span class="entry-title">{title}</span>
                   )}
                   {data?.short_blurb && (
                     <p class="mt-1 text-base leading-snug text-gray-600" set:html={renderAnnouncementText(data.short_blurb)} />
