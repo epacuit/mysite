@@ -117,8 +117,14 @@ function notes(source) {
     color: #272727;
     overflow-wrap: anywhere;
   }
-  h1, h2 { font-size: inherit; font-weight: 650; }
-  h1 { margin: 1rem 0 .12rem; }
+  .course-header h1 {
+    margin: 1rem 0 .3rem;
+    font-size: clamp(1.625rem, 1.25rem + 1vw, 2rem);
+    line-height: 1.2;
+    font-weight: 650;
+    text-wrap: balance;
+  }
+  h2 { font-size: inherit; font-weight: 650; }
   .byline, .logistics, .when, summary { color: #525252; }
   .course-page :global(a) { color: #204c8b; text-decoration: underline; text-decoration-color: #b1c1d5; text-underline-offset: .15em; }
   .course-page :global(a:hover), .course-page :global(a:focus-visible) { text-decoration-color: currentColor; }
@@ -128,16 +134,15 @@ function notes(source) {
   #overview { max-width: 68ch; margin-block: 1rem; }
   .schedule, #materials { margin-top: 1.25rem; }
   .course-nav, .course-nav ul { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem 1rem; }
-  .course-nav { padding-bottom: .7rem; }
+  .course-nav { margin-bottom: 1.5rem; }
   .download { margin-inline-start: auto; }
   .lecture {
     display: grid;
     grid-template-columns: 9.5rem minmax(0, 1fr);
     gap: 1.5rem;
-    border-top: 1px solid #ddd;
-    padding: 1rem 0;
     scroll-margin-top: .75rem;
   }
+  .lecture + .lecture, .schedule + #materials { margin-top: 2rem; }
   .date { display: block; }
   .lesson { min-width: 0; }
   .notes { margin-top: .45rem; }
@@ -149,7 +154,6 @@ function notes(source) {
   .notes :global(:is(h1,h2,h3,h4,h5,h6)) { font-size: inherit; font-weight: 650; margin: .75em 0 .25em; }
   .notes :global(blockquote) { border-inline-start: 2px solid #ddd; padding-inline-start: 1rem; }
   .notes :global(pre), .notes :global(mjx-container[display="true"]) { max-width: 100%; overflow-x: auto; }
-  #materials { border-top: 1px solid #ddd; padding-top: 1rem; }
   @media (max-width: 38rem) {
     .lecture { display: block; }
     .when { margin-bottom: .15rem; }
