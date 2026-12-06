@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
+import { courseMaterialErrors, courseMaterials } from '../src/utils/shortCourseMaterials.js';
 import { resourceErrors } from '../src/utils/resourceLinks.js';
 import matter from 'gray-matter';
 import Papa from 'papaparse';
@@ -347,6 +348,19 @@ async function validatePastCourses() {
   }
 }
 
+async function validateMaterials(filePath, data) {
+  const base = path.join(projectRoot, 'data');
+  const folder = path.relative(base, path.dirname(filePath)).split(path.sep).join('/');
+  const issues = courseMaterialErrors(data, folder);
+  for (const issue of issues) addError(filePath, issue);
+  if (issues.length) return;
+  for (const material of courseMaterials(data, folder)) {
+    if (material.dataPath && !await fileExists(path.join(base, material.dataPath))) {
+      addError(filePath, `material file not found: ${material.dataPath}`);
+    }
+  }
+}
+
 async function validateShortCourses() {
   const roots = [path.join(projectRoot, 'data', 'esslli'), path.join(projectRoot, 'data', 'nasslli')];
   const indexFiles = [];
@@ -370,6 +384,7 @@ async function validateShortCourses() {
       }
     }
 
+    await validateMaterials(indexPath, data);
     const directory = path.dirname(indexPath);
     for (let day = 1; day <= 5; day += 1) {
       const dayPath = path.join(directory, `day${day}.md`);
@@ -379,13 +394,7 @@ async function validateShortCourses() {
       }
       const dayData = await readFrontmatter(dayPath);
       if (!dayData) continue;
-      if (dayData.file) {
-        if (!hasText(dayData.file) || dayData.file.includes('..') || path.isAbsolute(dayData.file)) {
-          addError(dayPath, 'file must be a filename inside this course directory');
-        } else if (!await fileExists(path.join(directory, dayData.file))) {
-          addError(dayPath, `slide file not found: ${dayData.file}`);
-        }
-      }
+      await validateMaterials(dayPath, dayData);
     }
   }
 }

@@ -256,7 +256,7 @@ frontpage_data:
 
 The validator checks required metadata, local PDF filenames, publication types, and topic tags.
 
-## Short courses and slides
+## Short courses and course materials
 
 Short courses use this directory structure:
 
@@ -291,18 +291,30 @@ school_www: https://example.org
 ---
 ```
 
-Each `dayN.md` contains lecture information and optional Markdown notes:
+Write the course overview below the frontmatter in `index.md`. It is visible in full until you add the first lecture. Once a `dayN.md` exists, students see the schedule with a **Course overview** disclosure above it. Each lecture has its own notes and materials. For example:
 
-```yaml
+```markdown
 ---
 lecture: 1
-title: "Lecture title"
-file: lecture-1.pdf
+title: "Voting methods"
 date: August 3, 2026
+file: lecture-1.pdf
+file_label: Lecture slides
+materials:
+  - label: Worked examples notebook
+    href: examples.ipynb
+  - label: Stable Voting
+    href: https://doi.org/10.1007/s10602-022-09383-9
 ---
+
+We will work through the examples together. See also [the handout](handout.pdf).
 ```
 
-Slide filenames are relative to that short-course directory. `npm run validate` reports missing day files and missing slide files.
+- Put a `materials` list in `index.md` for course-wide readings or in a day file for lecture-specific resources. List entries appear in the order you write them.
+- A destination can be a course-relative filename, an existing site path such as `/api/files/pubs/journal/paper.pdf`, or a full web URL. Local files can be PDFs, Jupyter notebooks, or PowerPoint/OpenDocument presentations. Relative file links also work in Markdown notes.
+- The existing `file` field supplies the first lecture link. A notebook is labeled **Jupyter notebook** automatically. Set `file_label` to **Problem set**, **Handout**, or another descriptive name for other materials.
+- **Download course files** bundles files listed in the course folder's metadata, including the day files' attachments. References to external websites and files elsewhere on the site stay available as individual links.
+- In the private local editor, open **Short courses**, select a course or day, and edit the Markdown and material rows. Choose a file already in the course or publication library, upload a file, or paste an address. **Save locally** writes the YAML and Markdown. `npm run validate` checks the listed local files.
 
 ## Tutorials and older courses
 

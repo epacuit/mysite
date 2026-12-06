@@ -9,6 +9,8 @@ import {
   resolveInside,
 } from '../../../utils/safeDataPath.js';
 
+import { loadShortCourse, shortCourseFolder } from '../../../utils/shortCourses.js';
+
 const allowedFileExtensions = new Set(['.ipynb', '.odp', '.pdf', '.ppt', '.pptx']);
 
 function jsonResponse(body, status) {
@@ -18,20 +20,14 @@ function jsonResponse(body, status) {
   });
 }
 
-export async function POST({ params, request }) {
-  const pathParts = parseCatchAllPath(params.path);
-  if (!pathParts || pathParts.length !== 3) {
-    return jsonResponse({ error: 'Invalid course path' }, 400);
-  }
+function getFolder(params) {
+  const parts = parseCatchAllPath(params.path);
+  return parts?.length === 3 ? shortCourseFolder(...parts) : null;
+}
 
-  const [summerSchool, year, courseName] = pathParts;
-  if (
-    !['esslli', 'nasslli'].includes(summerSchool) ||
-    !/^\d{4}$/.test(year) ||
-    !/^[a-z0-9][a-z0-9-]*$/.test(courseName)
-  ) {
-    return jsonResponse({ error: 'Invalid course path' }, 400);
-  }
+export async function POST({ params, request }) {
+  const folder = getFolder(params);
+  if (!folder) return jsonResponse({ error: 'Invalid course path' }, 400);
 
   let body;
   try {
@@ -53,7 +49,21 @@ export async function POST({ params, request }) {
     if (!requestedFiles.includes(filename)) requestedFiles.push(filename);
   }
 
-  const courseDirectory = resolveInside(dataRoot, summerSchool, year, courseName);
+  return downloadZip(folder, requestedFiles, 'slides');
+}
+
+// A plain download link works with the keyboard, on phones, and without JS.
+export async function GET({ params }) {
+  const folder = getFolder(params);
+  if (!folder) return jsonResponse({ error: 'Invalid course path' }, 400);
+  const course = await loadShortCourse(folder);
+  if (!course) return jsonResponse({ error: 'Course not found' }, 404);
+  return downloadZip(folder, course.files, 'materials');
+}
+
+async function downloadZip(folder, requestedFiles, suffix) {
+  const courseDirectory = resolveInside(dataRoot, folder);
+  const courseName = path.basename(folder);
   if (!courseDirectory) return jsonResponse({ error: 'Invalid course path' }, 400);
 
   try {
@@ -90,7 +100,7 @@ export async function POST({ params, request }) {
   }
 
   if (Object.keys(zip.files).length === 0) {
-    return jsonResponse({ error: 'No requested slide files were found' }, 404);
+    return jsonResponse({ error: 'No requested course files were found' }, 404);
   }
 
   const zipContent = await zip.generateAsync({
@@ -103,18 +113,11 @@ export async function POST({ params, request }) {
     status: 200,
     headers: {
       'Cache-Control': 'no-store',
-      'Content-Disposition': `attachment; filename="${courseName}-slides.zip"`,
+      'Content-Disposition': `attachment; filename="${courseName}-${suffix}.zip"`,
       'Content-Length': zipContent.length.toString(),
       'Content-Type': 'application/zip',
       'X-Content-Type-Options': 'nosniff',
       ...(missingFiles.length > 0 ? { 'X-Missing-Files': missingFiles.length.toString() } : {}),
     },
-  });
-}
-
-export function GET() {
-  return new Response('Method not allowed', {
-    status: 405,
-    headers: { Allow: 'POST' },
   });
 }
