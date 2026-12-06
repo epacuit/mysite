@@ -21,7 +21,7 @@ Additional propositional connectives (e.g., $\vee,\ \rightarrow,\ \leftrightarro
 
 <p>
 
-**Definition 1.** A **neighborhood frame** is a tuple $\langle W, N\rangle$, where $W$ is a non-empty set, elements of which are called states, or possible worlds; and $N:W\rightarrow\wp(\wp(W))$ is a function assigning to each state a set of sets of states (where for any set $X$, $\wp(X)$ is the powerset of $X$, i.e.,  $\wp(X)=\{Y\ |\ Y\subseteq X\}$).
+<span class="entry-title">Definition 1.</span> A **neighborhood frame** is a tuple $\langle W, N\rangle$, where $W$ is a non-empty set, elements of which are called states, or possible worlds; and $N:W\rightarrow\wp(\wp(W))$ is a function assigning to each state a set of sets of states (where for any set $X$, $\wp(X)$ is the powerset of $X$, i.e.,  $\wp(X)=\{Y\ |\ Y\subseteq X\}$).
 
 </p>
 
@@ -29,13 +29,13 @@ Additional propositional connectives (e.g., $\vee,\ \rightarrow,\ \leftrightarro
 
 <p>
 
-**Definition 2.** A  **neighborhood model** is a tuple $\langle W, N, V\rangle$,  where $\langle W, N\rangle$ is a neighborhood frame and  $V:\mathsf{At}\rightarrow\wp(W)$ is a **valuation function** assigning to each atomic formula a subset of $W$. 
+<span class="entry-title">Definition 2.</span> A  **neighborhood model** is a tuple $\langle W, N, V\rangle$,  where $\langle W, N\rangle$ is a neighborhood frame and  $V:\mathsf{At}\rightarrow\wp(W)$ is a **valuation function** assigning to each atomic formula a subset of $W$.
 
 </p>
 <br/>
 <p>
 
-**Definition 3.** Suppose that  $\mathcal{M}=\langle W,N,V\rangle$ is a neighborhood model and that $w\in W$.  Truth of  formulas  $\varphi\in\mathcal{L}(\mathsf{At})$ at $w$ is defined by recursion on the structure of $\varphi$:
+<span class="entry-title">Definition 3.</span> Suppose that  $\mathcal{M}=\langle W,N,V\rangle$ is a neighborhood model and that $w\in W$.  Truth of  formulas  $\varphi\in\mathcal{L}(\mathsf{At})$ at $w$ is defined by recursion on the structure of $\varphi$:
 
 </p>
 
@@ -94,11 +94,11 @@ The modal operators $\Box$ and $\langle\ ]$ validate different formulas.  A form
 
 <br/>
 
-**Fact 1**. The formula $\langle\ ](\varphi\wedge\psi)\rightarrow\langle\ ]\varphi$ is valid on the class of all neighborhood frames, but $\Box(\varphi\wedge\psi)\rightarrow\Box\varphi$ is not valid on the class of all neighborhood frames. 
+<span class="entry-title">Fact 1.</span> The formula $\langle\ ](\varphi\wedge\psi)\rightarrow\langle\ ]\varphi$ is valid on the class of all neighborhood frames, but $\Box(\varphi\wedge\psi)\rightarrow\Box\varphi$ is not valid on the class of all neighborhood frames.
 
 <br/>
 
-**_Proof_**.  Suppose that $\mathcal{F}=\langle W, N\rangle$ is a neighborhood frame,   $\mathcal{M}=\langle W, N, V\rangle$ is a neighborhood model based on $\mathcal{F}$, and $w\in W$.  We will show that $\mathcal{M}, w\models \langle\ ](\varphi\wedge\psi)\rightarrow\langle\ ]\varphi$.   Suppose that $\mathcal{M},w\models \langle\ ](\varphi\wedge\psi)$.   Then, there is some $X\in N(w)$ such that $X\subseteq [\![\varphi\wedge\psi]\!]_{\mathcal{M}} =  [\![\varphi]\!]_{\mathcal{M}}\cap [\![\psi]\!]_{\mathcal{M}}.$  Then, since $[\![\varphi]\!]_{\mathcal{M}}\cap [\![\psi]\!]_{\mathcal{M}}\subseteq[\![\varphi]\!]_{\mathcal{M}},$  we have that $X\subseteq [\![\varphi]\!]_{\mathcal{M}}.$   Hence,  $\mathcal{M},w\models \langle\ ]\varphi$.  To see that  $\Box(\varphi\wedge\psi)\rightarrow \Box\varphi $ is not valid, consider the above model $\mathcal{M}_1$ and the instance of this formula scheme $\Box(p\wedge q)\rightarrow \Box p$.   We have that $\mathcal{M}_1, w\models\Box(p\wedge q)$ and $\mathcal{M}_1, w\models\neg \Box p$, and so $\mathcal{M}_1,w\not\models \Box(p\wedge q)\rightarrow \Box p$. 
+<span class="entry-title">Proof.</span>  Suppose that $\mathcal{F}=\langle W, N\rangle$ is a neighborhood frame,   $\mathcal{M}=\langle W, N, V\rangle$ is a neighborhood model based on $\mathcal{F}$, and $w\in W$.  We will show that $\mathcal{M}, w\models \langle\ ](\varphi\wedge\psi)\rightarrow\langle\ ]\varphi$.   Suppose that $\mathcal{M},w\models \langle\ ](\varphi\wedge\psi)$.   Then, there is some $X\in N(w)$ such that $X\subseteq [\![\varphi\wedge\psi]\!]_{\mathcal{M}} =  [\![\varphi]\!]_{\mathcal{M}}\cap [\![\psi]\!]_{\mathcal{M}}.$  Then, since $[\![\varphi]\!]_{\mathcal{M}}\cap [\![\psi]\!]_{\mathcal{M}}\subseteq[\![\varphi]\!]_{\mathcal{M}},$  we have that $X\subseteq [\![\varphi]\!]_{\mathcal{M}}.$   Hence,  $\mathcal{M},w\models \langle\ ]\varphi$.  To see that  $\Box(\varphi\wedge\psi)\rightarrow \Box\varphi $ is not valid, consider the above model $\mathcal{M}_1$ and the instance of this formula scheme $\Box(p\wedge q)\rightarrow \Box p$.   We have that $\mathcal{M}_1, w\models\Box(p\wedge q)$ and $\mathcal{M}_1, w\models\neg \Box p$, and so $\mathcal{M}_1,w\not\models \Box(p\wedge q)\rightarrow \Box p$.
 
 </p>
 <br/>
@@ -107,7 +107,7 @@ The above two modalities are equivalent when the neighborhood funcations are clo
 
 <br/>
 
-**Fact 2.** The formula $\Box\varphi\leftrightarrow\langle\ ] \varphi$ is valid on the class of monotonic neighborhood models.  
+<span class="entry-title">Fact 2.</span> The formula $\Box\varphi\leftrightarrow\langle\ ] \varphi$ is valid on the class of monotonic neighborhood models.
 
 </p>
 
@@ -119,7 +119,7 @@ We conclude this brief overview by clairfying the relationship between neighborh
 
 <br/>
 
-**Definition 3.** A **relational frame** is a pair $\langle W, R\rangle$ where $W$ is a non-empty set and $R\subseteq W\times W$ is a relation on $W$.  We write $R(w) = \{v\mid w\mathrel{R} v\}$ for the set of states accessible from $w$.   A **relational model** is a tuple $\langle W, R, V\rangle$ where $V:\mathsf{At}\rightarrow\wp(W)$ is a valuation function (cf. Definition 2 above). 
+<span class="entry-title">Definition 3.</span> A **relational frame** is a pair $\langle W, R\rangle$ where $W$ is a non-empty set and $R\subseteq W\times W$ is a relation on $W$.  We write $R(w) = \{v\mid w\mathrel{R} v\}$ for the set of states accessible from $w$.   A **relational model** is a tuple $\langle W, R, V\rangle$ where $V:\mathsf{At}\rightarrow\wp(W)$ is a valuation function (cf. Definition 2 above).
 
 <br/>
 
@@ -150,5 +150,5 @@ Any neigbhrood frame satisfying the above conditions is equivalent to a relation
 
 <br/>
 
-**Fact 3.** Suppose that $\mathcal{F}=\langle W, N\rangle$ contains the unit, is closed under conjunction, is monotonic and contains the core.  Then the relational model $\langle W, R_N\rangle$ with $w\mathrel{R_N} v$ iff $v\in\bigcap N(w)$ validates the same formulas as $\mathcal{F}$. 
+<span class="entry-title">Fact 3.</span> Suppose that $\mathcal{F}=\langle W, N\rangle$ contains the unit, is closed under conjunction, is monotonic and contains the core.  Then the relational model $\langle W, R_N\rangle$ with $w\mathrel{R_N} v$ iff $v\in\bigcap N(w)$ validates the same formulas as $\mathcal{F}$.
 
