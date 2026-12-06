@@ -116,10 +116,10 @@ const currentUrl = new URL(Astro.url.pathname, `${siteUrl}/`).href;
         <a href="/teaching" class={`block px-4 py-2 rounded transition-colors ${
           activePage === 'teaching' ? 'bg-blue-600 text-white' : 'hover:bg-gray-100'
         }`}>Teaching</a>
-        <a href="/short-courses" class={`block pl-10 pr-4 py-2 rounded transition-colors ${
+        <a href="/short-courses" class={`block pl-7 pr-3 py-2 rounded transition-colors ${
           activePage === 'short-courses' ? 'bg-blue-600 text-white' : 'hover:bg-gray-100'
         }`}>Short Courses</a>
-        <a href="/tutorials" class={`block pl-10 pr-4 py-2 rounded transition-colors ${
+        <a href="/tutorials" class={`block pl-7 pr-3 py-2 rounded transition-colors ${
           activePage === 'tutorials' ? 'bg-blue-600 text-white' : 'hover:bg-gray-100'
         }`}>Tutorials</a>
         <a href="/software" class={`block px-4 py-2 rounded transition-colors ${
@@ -173,7 +173,7 @@ const currentUrl = new URL(Astro.url.pathname, `${siteUrl}/`).href;
   @media (min-width: 64rem) {
     .site-frame {
       display: grid;
-      grid-template-columns: clamp(12rem, 16vw, 14rem) minmax(0, 1fr);
+      grid-template-columns: clamp(13rem, 16vw, 14rem) minmax(0, 1fr);
       column-gap: clamp(2rem, 4vw, 4rem);
       max-width: 86rem;
       margin-inline: auto;
