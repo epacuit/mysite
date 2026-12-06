@@ -54,7 +54,7 @@ function notes(source) {
 
     {hasOverview && (lectures.length ? (
       <details class="course-description">
-        <summary>Course overview</summary>
+        <summary class="entry-title">Course overview</summary>
         <div id="overview"><div id="overview-section" class="notes" set:html={notes(course.content)} /></div>
       </details>
     ) : (
@@ -121,10 +121,9 @@ function notes(source) {
     margin: 1.25rem 0 .5rem;
     font-size: clamp(1.625rem, 1.25rem + 1vw, 2rem);
     line-height: 1.2;
-    font-weight: 400;
     text-wrap: balance;
   }
-  h2 { font-size: inherit; font-weight: 500; text-wrap: balance; }
+  h2 { font-size: inherit; text-wrap: balance; }
   .byline, .logistics, .when, summary { color: #525252; }
   .course-page :global(a) { color: var(--color-blue-600); text-decoration: none; text-underline-offset: .15em; }
   .course-page :global(a:hover), .course-page :global(a:focus-visible) { text-decoration-line: underline; }
@@ -166,7 +165,7 @@ function notes(source) {
   .notes :global(ul) { list-style: disc; }
   .notes :global(ol) { list-style: decimal; }
   .notes :global(li + li) { margin-top: .3em; }
-  .notes :global(:is(h1,h2,h3,h4,h5,h6)) { font-size: inherit; font-weight: 500; margin: 1em 0 .4em; }
+  .notes :global(:is(h1,h2,h3,h4,h5,h6)) { font-size: inherit; margin: 1em 0 .4em; }
   .notes :global(blockquote) { border-inline-start: 2px solid #ddd; padding-inline-start: 1rem; }
   .notes :global(pre), .notes :global(mjx-container[display="true"]) { max-width: 100%; overflow-x: auto; }
   @media (max-width: 38rem) {

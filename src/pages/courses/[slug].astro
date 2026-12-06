@@ -58,7 +58,7 @@ const syllabusUrl = getCourseFileUrl(data.syllabus?.[0]?.file);
 
     <!-- Course Header -->
     <header class="mb-8">
-      <h1 class="text-4xl font-bold mb-2">{data.title}</h1>
+      <h1 class="text-4xl mb-2">{data.title}</h1>
       {data.course_number && (
         <p class="text-xl text-gray-600 mb-2">{data.course_number}{data.current_semester &&(<span>, {data.current_semester}</span>)}</p>
       )}
@@ -105,7 +105,7 @@ const syllabusUrl = getCourseFileUrl(data.syllabus?.[0]?.file);
     <!-- Past Semesters -->
     {data.past_semesters && data.past_semesters.length > 0 && (
       <section class="mb-8">
-        <h2 class="text-2xl font-bold mb-4">Past Semesters</h2>
+        <h2 class="text-2xl mb-4">Past Semesters</h2>
         <p>
           {data.past_semesters.map((past, index) => (
             <span>

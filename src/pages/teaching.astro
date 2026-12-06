@@ -63,20 +63,20 @@ const pastCoursesBySchool = pastCourses.reduce((acc, course) => {
   <div class="max-w-4xl mx-auto">
     <!-- Current Courses -->
     <section class="mb-12">
-      <h1 class="text-4xl font-bold mb-8">Current Courses</h1>
+      <h1 class="text-4xl mb-8">Current Courses</h1>
       
       {currentSemesters.map((sem) => {
         const semCourses = courses.filter(c => c.data.current_semester === sem);
         return (
           <div class="mb-8">
-            <h2 class="text-2xl font-semibold mb-4">{sem}</h2>
+            <h2 class="text-2xl mb-4">{sem}</h2>
             {semCourses.length > 0 ? (
               <ul class="space-y-4">
                 {semCourses.map((course) => {
                   const syllabusUrl = getCourseFileUrl(course.data.syllabus?.[0]?.file);
                   return (
                   <li>
-                    <h3 class="font-medium text-lg mb-2">{course.data.title}</h3>
+                    <h3 class="text-lg mb-2">{course.data.title}</h3>
                     <div class="flex flex-wrap gap-3">
                       {syllabusUrl && (
                         <a href={syllabusUrl}
@@ -123,12 +123,12 @@ const pastCoursesBySchool = pastCourses.reduce((acc, course) => {
 
     <!-- UMD Courses -->
     <section class="mb-12">
-      <h2 class="text-3xl font-bold mb-6">University of Maryland Courses</h2>
+      <h2 class="text-3xl mb-6">University of Maryland Courses</h2>
       
       <!-- Undergraduate Courses -->
       {undergradCourses.length > 0 && (
         <div class="mb-8">
-          <h3 class="text-xl font-semibold mb-4">Undergraduate</h3>
+          <h3 class="text-xl mb-4">Undergraduate</h3>
           <ul class="space-y-3">
             {undergradCourses.map((course) => (
               <li>
@@ -137,7 +137,7 @@ const pastCoursesBySchool = pastCourses.reduce((acc, course) => {
                     <span class="text-gray-600 font-mono text-sm">{course.data.course_number}</span>
                   )}
                   <a href={`/courses/${course.slug}`} 
-                     class="text-blue-600 hover:underline">
+                     class="entry-title text-blue-600 hover:underline">
                     {course.data.title}
                   </a>
                 </div>
@@ -150,7 +150,7 @@ const pastCoursesBySchool = pastCourses.reduce((acc, course) => {
       <!-- Graduate Courses -->
       {gradCourses.length > 0 && (
         <div class="mb-8">
-          <h3 class="text-xl font-semibold mb-4">Graduate</h3>
+          <h3 class="text-xl mb-4">Graduate</h3>
           <ul class="space-y-3">
             {gradCourses.map((course) => (
               <li>
@@ -159,7 +159,7 @@ const pastCoursesBySchool = pastCourses.reduce((acc, course) => {
                     <span class="text-gray-600 font-mono text-sm">{course.data.course_number}</span>
                   )}
                   <a href={`/courses/${course.slug}`} 
-                     class="text-blue-600 hover:underline">
+                     class="entry-title text-blue-600 hover:underline">
                     {course.data.title}
                   </a>
                 </div>
@@ -172,15 +172,15 @@ const pastCoursesBySchool = pastCourses.reduce((acc, course) => {
 
     <!-- Previous Courses -->
     <section class="mb-12">
-      <h2 class="text-3xl font-bold mb-6">Previous Courses</h2>
+      <h2 class="text-3xl mb-6">Previous Courses</h2>
       {Object.entries(pastCoursesBySchool).map(([school, schoolCourses]) => (
         <div class="mb-8">
-          <h3 class="text-xl font-semibold mb-4">{school}</h3>
+          <h3 class="text-xl mb-4">{school}</h3>
           <ul class="space-y-3">
             {schoolCourses.map((course) => (
               <li>
                 <div class="mb-1">
-                  <div class="font-medium">{course.name}</div>
+                  <div class="entry-title">{course.name}</div>
                   {course.description && (
                     <div class="mb-1">{course.description}</div>
                   )}

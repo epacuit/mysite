@@ -9,7 +9,7 @@ This lecture introduced Brian Skyrms' model of deliberation in games. We
 discussed a number of extensions of the model. We also briefly discussed how
 to incorporate belief revision in game models.  
   
-**Background Reading**
+### Background Reading
 
   * EP, [Dynamic Models of Reasoning in Games](http://web.pacuit.org/files/stratreas-survey.pdf), forthcoming, 2015
 

@@ -146,7 +146,7 @@ const publicationsByYear = allYears.map(year => ({
 
                   <div id={bibtexId} class="publication-detail bibtex-detail" hidden>
                     <div class="bibtex-heading">
-                      <span>BibTeX citation</span>
+                      <span class="entry-title">BibTeX citation</span>
                       <button type="button" class="copy-bibtex" data-copy-target={bibtexTextId}>Copy</button>
                     </div>
                     <pre><code id={bibtexTextId}>{generateBibtex(frontmatter)}</code></pre>
@@ -170,7 +170,7 @@ const publicationsByYear = allYears.map(year => ({
 <style is:global>
   .publications-page { width: 100%; max-width: 64rem; margin: 0 auto; padding: 0 1rem 5rem; }
   .publications-header { margin-bottom: 2rem; }
-  .publications-header h1 { margin: 0 0 0.35rem; color: #111827; font-size: 2.5rem; font-weight: 700; line-height: 1.15; }
+  .publications-header h1 { margin: 0 0 0.35rem; color: #111827; font-size: 2.5rem; line-height: 1.15; }
   .publications-header p { color: #6b7280; font-size: 1rem; }
 
   .publication-toolbar { margin-bottom: 3rem; padding: 1.25rem; border: 1px solid #e5e7eb; border-radius: 0.75rem; background: #f9fafb; }
@@ -191,11 +191,11 @@ const publicationsByYear = allYears.map(year => ({
 
   .publication-year { margin-bottom: 3.75rem; }
   .year-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #1f2937; }
-  .year-heading h2 { color: #111827; font-size: 1.75rem; font-weight: 650; line-height: 1.2; }
+  .year-heading h2 { color: #111827; font-size: 1.75rem; line-height: 1.2; }
   .year-heading span { color: #6b7280; font-size: 0.875rem; }
   .publication-item { padding: 1.55rem 0 1.65rem; }
   .publication-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.25rem; }
-  .publication-title-row h3 { margin: 0; color: #1f2937; font-size: 1.2rem; font-weight: 650; line-height: 1.4; }
+  .publication-title-row h3 { margin: 0; color: #1f2937; font-size: 1.2rem; line-height: 1.4; }
   .publication-title-row h3 a { color: #1d4ed8; text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
   .publication-title-row h3 a:hover { color: #1e40af; text-decoration: underline; }
   .publication-type { flex: none; margin-top: 0.15rem; padding: 0.2rem 0.5rem; border-radius: 999px; background: #f3f4f6; color: #6b7280; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.045em; line-height: 1.35; text-transform: uppercase; }
@@ -213,12 +213,12 @@ const publicationsByYear = allYears.map(year => ({
   .abstract-detail { padding: 1rem 1.15rem; border-left: 3px solid #93c5fd; color: #374151; font-size: 0.95rem; line-height: 1.7; }
   .abstract-detail p + p { margin-top: 0.75rem; }
   .bibtex-detail { overflow: hidden; }
-  .bibtex-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.65rem 0.85rem; border-bottom: 1px solid #e5e7eb; color: #4b5563; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.025em; }
+  .bibtex-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.65rem 0.85rem; border-bottom: 1px solid #e5e7eb; color: #4b5563; font-size: 0.8rem; letter-spacing: 0.025em; }
   .copy-bibtex { padding: 0.25rem 0.55rem; border: 1px solid #d1d5db; border-radius: 0.35rem; background: #fff; color: #374151; font-size: 0.8rem; font-weight: 650; cursor: pointer; }
   .copy-bibtex:hover { border-color: #93c5fd; color: #1d4ed8; }
   .bibtex-detail pre { max-width: 100%; margin: 0; padding: 1rem; overflow-x: auto; color: #374151; font-size: 0.78rem; line-height: 1.55; white-space: pre; scrollbar-color: #cbd5e1 #f8fafc; scrollbar-width: thin; }
   #no-publication-results { padding: 3.5rem 1rem; border: 1px dashed #d1d5db; border-radius: 0.75rem; color: #6b7280; text-align: center; }
-  #no-publication-results h2 { margin-bottom: 0.35rem; color: #374151; font-size: 1.25rem; font-weight: 650; }
+  #no-publication-results h2 { margin-bottom: 0.35rem; color: #374151; font-size: 1.25rem; }
 
   @media (max-width: 700px) {
     .publications-page { padding-inline: 0; }

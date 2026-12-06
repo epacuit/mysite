@@ -13,7 +13,7 @@ const tutorialsData = parse(tutorialsYaml);
   <div class="max-w-5xl mx-auto px-4 pb-20">
     <!-- Header -->
     <div class="mb-8">
-      <h1 class="text-4xl font-bold mb-6">Tutorials</h1>
+      <h1 class="text-4xl mb-6">Tutorials</h1>
       
       <p class="text-gray-700 mb-8 leading-relaxed">
         Below is a list of notes, interactive tutorials and videos that I have produced for 
@@ -46,7 +46,7 @@ const tutorialsData = parse(tutorialsYaml);
                   </svg>
                 )}
               </span>
-              <span class="group-hover:underline">{tutorial.text}</span>
+              <span class="entry-title group-hover:underline">{tutorial.text}</span>
             </a>
           </li>
         ))}
