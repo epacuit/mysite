@@ -15,6 +15,7 @@ const {
 } = Astro.props;
 
 const fullTitle = title === 'Eric Pacuit' ? title : `${title} | Eric Pacuit`;
+const nameWeight = activePage === 'home' ? 'font-semibold' : 'font-bold';
 const siteUrl = Astro.site?.origin ?? Astro.url.origin;
 const currentUrl = new URL(Astro.url.pathname, `${siteUrl}/`).href;
 ---
@@ -59,7 +60,7 @@ const currentUrl = new URL(Astro.url.pathname, `${siteUrl}/`).href;
   <div class="site-frame min-h-screen">
     <!-- Mobile header -->
     <div class="lg:hidden border-b border-gray-200 p-4 flex items-center justify-between">
-      <h1 class="text-3xl font-bold">Eric Pacuit</h1>
+      <h1 class:list={['text-3xl', nameWeight]}>Eric Pacuit</h1>
       <button id="mobile-menu-button" class="p-2">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
@@ -105,7 +106,7 @@ const currentUrl = new URL(Astro.url.pathname, `${siteUrl}/`).href;
     </div>
     
     <aside class="hidden lg:block">
-      <h1 class="text-4xl font-bold mb-8">Eric Pacuit</h1>
+      <h1 class:list={['text-4xl mb-8', nameWeight]}>Eric Pacuit</h1>
       <nav class="space-y-2 text-2xl">
         <a href="/" class={`block px-4 py-2 rounded transition-colors ${
           activePage === 'home' ? 'bg-blue-600 text-white' : 'hover:bg-gray-100'
