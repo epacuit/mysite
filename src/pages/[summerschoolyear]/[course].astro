@@ -140,7 +140,20 @@ function notes(source) {
     display: grid;
     grid-template-columns: 9.5rem minmax(0, 1fr);
     gap: 1.5rem;
-    scroll-margin-top: .75rem;
+  }
+  .lecture, #materials { scroll-margin-top: .75rem; }
+  @media screen {
+    :is(.lecture, #materials):target { position: relative; }
+    /* Let even the last shortcut reach the top without moving the following content. */
+    :is(.lecture, #materials):target::after {
+      content: "";
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      block-size: 100vh;
+      inline-size: 1px;
+      pointer-events: none;
+    }
   }
   .lecture + .lecture, .schedule + #materials { margin-top: 2rem; }
   .date { display: block; }
