@@ -126,8 +126,8 @@ function notes(source) {
   }
   h2 { font-size: inherit; font-weight: 500; text-wrap: balance; }
   .byline, .logistics, .when, summary { color: #525252; }
-  .course-page :global(a) { color: #204c8b; text-decoration: underline; text-decoration-color: #b1c1d5; text-underline-offset: .15em; }
-  .course-page :global(a:hover), .course-page :global(a:focus-visible) { text-decoration-color: currentColor; }
+  .course-page :global(a) { color: var(--color-blue-600); text-decoration: none; text-underline-offset: .15em; }
+  .course-page :global(a:hover), .course-page :global(a:focus-visible) { text-decoration-line: underline; }
   .logistics { margin-top: .2rem; }
   .course-description { margin-top: .85rem; }
   summary { width: fit-content; cursor: pointer; }
