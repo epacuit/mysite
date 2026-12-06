@@ -61,7 +61,7 @@ const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md'
     <!-- Research -->
     <div class="mb-12">
                 <p>
-        <strong class="font-semibold">Research Interests:</strong>   Logic (especially modal logic), social choice theory, game theory, decision theory, formal and social epistemology, and artificial intelligence
+        <strong class="font-medium">Research Interests:</strong>   Logic (especially modal logic), social choice theory, game theory, decision theory, formal and social epistemology, and artificial intelligence
       </p>
     </div>
 
@@ -75,7 +75,7 @@ const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md'
 		  <div class="w-32 h-16 mb-4 flex items-center justify-center">
 			<img src="/images/betterchoices-logo.png" alt="Better Choices" class="h-16 w-auto object-contain">
 		  </div>
-		  <h3 class="font-medium text-lg mb-2 group-hover:text-blue-600 transition-colors">Better Choices</h3>
+		  <h3 class="font-normal text-lg mb-2 group-hover:text-blue-600 transition-colors">Better Choices</h3>
 		  <p class="text-sm text-gray-600">Learn how Consensus Choice Voting will improve our elections!</p>
 		</div>
 	  </a>
@@ -87,7 +87,7 @@ const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md'
 		  <div class="w-32 h-16 mb-4 flex items-center justify-center">
 			<img src="/images/stablevoting-logo.svg" alt="Stable Voting" class="h-16 w-auto object-contain">
 		  </div>
-		  <h3 class="font-medium text-lg mb-2 group-hover:text-blue-600 transition-colors">Stable Voting</h3>
+		  <h3 class="font-normal text-lg mb-2 group-hover:text-blue-600 transition-colors">Stable Voting</h3>
 		  <p class="text-sm text-gray-600">Create and run polls for your organization or group.</p>
 		</div>
 	  </a>
@@ -107,7 +107,7 @@ const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md'
 			  <path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"></path>
 			</svg>
 		  </div>
-		  <h3 class="font-medium text-lg mb-2 group-hover:text-blue-600 transition-colors">pref_voting</h3>
+		  <h3 class="font-normal text-lg mb-2 group-hover:text-blue-600 transition-colors">pref_voting</h3>
 		  <p class="text-sm text-gray-600">Python package for analyzing and comparing preferential voting methods.</p>
 		</div>
 	  </a>
@@ -117,7 +117,7 @@ const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md'
 
     <div class="updates grid grid-cols-1 gap-8 mb-12">
 		 <div>
-        <h2 class="text-3xl font-semibold mb-4">Recent Publications</h2>
+        <h2 class="text-3xl font-normal mb-4">Recent Publications</h2>
         {frontPagePubs.length > 0 ? (
           <ul class="space-y-4">
             {frontPagePubs.map((pub) => {
@@ -127,7 +127,7 @@ const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md'
               return (
                 <li class="leading-snug">
                   {link ? (
-                    <a href={link} target="_blank" rel="noopener noreferrer" class="font-medium text-blue-700 hover:underline">
+                    <a href={link} target="_blank" rel="noopener noreferrer" class="font-normal text-blue-700 hover:underline">
                       {pub.frontmatter.title}
                       {data?.icon === 'pdf' && <span class="text-sm ml-1">(PDF)</span>}
                       {data?.icon === 'link' && (
@@ -137,7 +137,7 @@ const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md'
                       )}
                     </a>
                   ) : (
-                    <span class="font-medium">{pub.frontmatter.title}</span>
+                    <span class="font-normal">{pub.frontmatter.title}</span>
                   )}
                   {data?.short_blurb && (
                     <p class="mt-1 text-base leading-snug text-gray-600" set:html={renderAnnouncementText(data.short_blurb)} />
@@ -151,7 +151,7 @@ const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md'
         )}
       </div>
       		<div>
-			<h2 class="text-3xl font-semibold mb-4">Announcements</h2>
+			<h2 class="text-3xl font-normal mb-4">Announcements</h2>
 			<div class="space-y-3">
 				  {visibleAnnouncements.map((item) => (
 					<div class="text-gray-700">
@@ -168,7 +168,7 @@ const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md'
 
     {featuredCourses.length > 0 && (
       <section class="mb-12">
-        <h2 class="text-3xl font-semibold mb-4">Featured Courses</h2>
+        <h2 class="text-3xl font-normal mb-4">Featured Courses</h2>
         <ul class="space-y-2">
           {featuredCourses.map(({ file, frontmatter }) => (
             <li>
@@ -182,7 +182,7 @@ const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md'
 
     <!-- Bio -->
     <div>
-      <h2 class="text-3xl font-semibold mb-4">Short Bio</h2>
+      <h2 class="text-3xl font-normal mb-4">Short Bio</h2>
       <p class="text-gray-700 leading-relaxed">
         Eric Pacuit is a professor in the Department of Philosophy at the University of Maryland, where he directs the B.A. in Human-Centered Artificial Intelligence and is an affiliate of the AI Interdisciplinary Institute at Maryland (AIM). Prior to coming to Maryland, Eric did his graduate work at the City University of New York Graduate Center in Computer Science, and was a postdoctoral researcher at the Institute for Logic, Language and Computation at the University of Amsterdam and in the Departments of Philosophy and Computer Science at Stanford University. Eric's primary research interests are in logic (especially modal logic), social choice theory (especially voting theory), game theory, formal and social epistemology, and the philosophical foundations of artificial intelligence. His research has been funded by the National Science Foundation and a Vidi grant from the Dutch science foundation (NWO). He is also a founding board member of Better Choices for Democracy (<a href="http://betterchoices.vote" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">betterchoices.vote</a>).
 

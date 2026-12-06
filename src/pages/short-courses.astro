@@ -55,7 +55,7 @@ const allYears = [...new Set(courses.map(c => c.year))].sort((a, b) => parseInt(
   <div class="max-w-4xl">
     <!-- Header Section -->
     <div class="mb-8">
-      <h1 class="text-4xl font-bold mb-4">Short Courses</h1>
+      <h1 class="text-4xl font-normal mb-4">Short Courses</h1>
       <p class="text-gray-700 text-lg">
         Below is the list of the short courses that I have taught at summer schools. Consult my
         <a href="/teaching" class="text-blue-600 hover:underline mx-1">teaching page</a>
@@ -70,7 +70,7 @@ const allYears = [...new Set(courses.map(c => c.year))].sort((a, b) => parseInt(
         <button
           type="button"
           aria-pressed="true"
-          class="year-filter-btn px-3 py-1 text-sm border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
+          class="year-filter-btn px-3 py-1 text-sm rounded hover:underline"
           data-year="all"
         >
           All
@@ -79,7 +79,7 @@ const allYears = [...new Set(courses.map(c => c.year))].sort((a, b) => parseInt(
           <button
             type="button"
             aria-pressed="false"
-            class="year-filter-btn px-3 py-1 text-sm border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
+            class="year-filter-btn px-3 py-1 text-sm rounded hover:underline"
             data-year={year}
           >
             {year}
@@ -90,11 +90,11 @@ const allYears = [...new Set(courses.map(c => c.year))].sort((a, b) => parseInt(
 
     {allYears.map(year => (
       <section class="course-year" data-course-year={year} aria-labelledby={`courses-${year}`}>
-        <h2 id={`courses-${year}`} class="text-2xl font-semibold">{year}</h2>
+        <h2 id={`courses-${year}`} class="text-2xl font-normal">{year}</h2>
         <ul class="space-y-4">
           {courses.filter(course => course.year === year).map(course => (
             <li class="course-card">
-              <h3 class="text-xl font-semibold leading-snug">
+              <h3 class="text-xl font-normal leading-snug">
                 <a href={course.slug} class="text-blue-700 hover:underline">{course.title}</a>
               </h3>
               <p class="mt-1 text-base leading-normal text-gray-600">
@@ -115,18 +115,22 @@ const allYears = [...new Set(courses.map(c => c.year))].sort((a, b) => parseInt(
   </div>
 
   <style>
+    .year-filter-btn {
+      color: var(--color-blue-700);
+      cursor: pointer;
+      text-underline-offset: .15em;
+    }
+
     .year-filter-btn[aria-pressed='true'] {
-      background-color: #2563eb;
-      border-color: #2563eb;
-      color: white;
+      background-color: var(--color-blue-100);
+      color: var(--color-blue-900);
     }
 
     .course-year {
       display: grid;
       grid-template-columns: 4.5rem minmax(0, 1fr);
       gap: 0.5rem 1.5rem;
-      padding-block: 1.25rem;
-      border-top: 1px solid #d1d5db;
+      margin-block-end: 2.5rem;
     }
 
     .course-year[hidden] { display: none; }
