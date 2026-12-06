@@ -3,7 +3,7 @@ title: "An extension of May's Theorem to three alternatives: axiomatizing
   Minimax voting"
 coauthor:
   - Wesley H. Holliday
-authors: Wesley H. Holliday, and Eric Pacuit
+authors: Wesley H. Holliday and Eric Pacuit
 journal: Social Choice and Welfare
 year: 2026
 type: journal

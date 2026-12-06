@@ -57,20 +57,14 @@ try {
 
 // Format instructors display
 function formatInstructors(info) {
-  if (!info.coinstructor) {
-    return {
-      text: 'Instructor',
-      names: [{
-        name: info.instructor || 'Eric Pacuit',
-        url: info.instructor_www || 'pacuit.org'
-      }]
-    };
+  const coInstructors = (info.coteacher || []).filter(person => person?.name)
+    .map(person => ({ name: person.name, url: person.web }));
+  if (info.coinstructor && !coInstructors.some(person => person.name === info.coinstructor)) {
+    coInstructors.push({ name: info.coinstructor, url: info.coinstructor_www });
   }
-  
-  // Sort instructors alphabetically by last name
   const instructors = [
     { name: info.instructor || 'Eric Pacuit', url: info.instructor_www || 'pacuit.org' },
-    { name: info.coinstructor, url: info.coinstructor_www }
+    ...coInstructors
   ].sort((a, b) => {
     const lastA = a.name.split(' ').pop();
     const lastB = b.name.split(' ').pop();
@@ -78,7 +72,7 @@ function formatInstructors(info) {
   });
   
   return {
-    text: 'Instructors',
+    text: instructors.length === 1 ? 'Instructor' : 'Instructors',
     names: instructors
   };
 }

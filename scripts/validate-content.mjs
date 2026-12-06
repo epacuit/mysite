@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
+import { resourceErrors } from '../src/utils/resourceLinks.js';
 import matter from 'gray-matter';
 import Papa from 'papaparse';
 import { parse as parseYaml } from 'yaml';
@@ -138,6 +139,7 @@ async function validateCourses() {
     const data = await readFrontmatter(filePath, { strictYaml: true });
     if (!data) continue;
 
+    for (const issue of resourceErrors(data)) addError(filePath, issue);
     if (!hasText(data.title)) addError(filePath, 'title is required');
     if (!hasText(data.level)) {
       addError(filePath, 'level is required');
@@ -163,6 +165,7 @@ async function validateCourses() {
         if (!hasText(syllabus.file)) {
           continue;
         }
+        if (isHttpUrl(syllabus.file)) continue;
         const courseFilePrefix = '/api/files/courses/';
         const relativeFile = syllabus.file.startsWith(courseFilePrefix)
           ? syllabus.file.slice(courseFilePrefix.length)
@@ -196,6 +199,7 @@ async function validatePublications() {
     const data = await readFrontmatter(filePath, { strictYaml: true });
     if (!data) continue;
 
+    for (const issue of resourceErrors(data)) addError(filePath, issue);
     if (!hasText(data.title)) addError(filePath, 'title is required');
     if (!hasText(data.authors)) addError(filePath, 'authors is required');
     if (!Number.isInteger(data.year)) addError(filePath, 'year must be a number, not a quoted string');

@@ -1,4 +1,5 @@
 ---
+import { getHomepageLink } from '../utils/publications.js';
 import Layout from '../layouts/Layout.astro';
 import {
   getVisibleAnnouncements,
@@ -19,18 +20,9 @@ const frontPagePubs = publications
   .filter(pub => pub.frontmatter.front_page === true)
   .sort((a, b) => b.frontmatter.year - a.frontmatter.year);
 
-// Helper to get the appropriate link based on frontpage_data settings
-function getPubLink(pub) {
-  if (!pub.frontmatter.frontpage_data) return null;
-
-  const data = pub.frontmatter.frontpage_data[0]; // Assuming single entry
-  if (data.use_publisher_link && pub.frontmatter.publisherlink) {
-    return pub.frontmatter.publisherlink;
-  } else if (data.use_preprint_link && pub.frontmatter.preprintlink) {
-    return pub.frontmatter.preprintlink;
-  }
-  return null;
-}
+const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md', { eager: true }))
+  .filter(course => course.frontmatter.front_page === true)
+  .sort((a, b) => a.frontmatter.title.localeCompare(b.frontmatter.title));
 
 ---
 
@@ -63,7 +55,7 @@ function getPubLink(pub) {
             <span class="mx-2">•</span>
             <a href="https://orcid.org/0000-0002-0751-9011" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">ORCID</a>
             <span class="mx-2">•</span>
-            <a href="https://dblp.org/pid/44/6208.html" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">dbpl</a>
+            <a href="https://dblp.org/pid/44/6208.html" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">dblp</a>
             <span class="mx-2">•</span>
             <a href="https://github.com/epacuit" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">GitHub</a>
           </p>
@@ -135,7 +127,7 @@ function getPubLink(pub) {
         <div class="space-y-3">
           {frontPagePubs.length > 0 ? (
             frontPagePubs.map((pub) => {
-              const link = getPubLink(pub);
+              const link = getHomepageLink(pub);
               const data = pub.frontmatter.frontpage_data?.[0];
 
               return (
@@ -145,6 +137,7 @@ function getPubLink(pub) {
                       <a href={link} target="_blank" rel="noopener noreferrer" class="font-medium italic text-blue-600 hover:text-blue-800">
                         {pub.frontmatter.title}
                       </a>
+                      {data?.icon === 'pdf' && <span class="text-sm ml-1">(PDF)</span>}
                       {data?.icon === 'link' && (
                         <svg class="w-4 h-4 inline ml-1 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
@@ -180,6 +173,20 @@ function getPubLink(pub) {
 			</div>
 
     </div>
+
+    {featuredCourses.length > 0 && (
+      <section class="mb-12">
+        <h2 class="text-3xl font-bold mb-4">Featured Courses</h2>
+        <ul class="space-y-2">
+          {featuredCourses.map(({ file, frontmatter }) => (
+            <li>
+              <a class="text-blue-600 hover:underline" href={`/courses/${file.split('/').at(-1).replace(/\.md$/, '')}`}>{frontmatter.title}</a>
+              {frontmatter.current_semester && <span class="text-gray-600"> · {frontmatter.current_semester}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     <!-- Bio -->
     <div>

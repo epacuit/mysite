@@ -89,20 +89,17 @@ const allYears = [...new Set(courses.map(c => c.year))].sort((a, b) => parseInt(
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
       {courses.map(course => (
         <div
-          class="course-card block bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all duration-200 transform hover:-translate-y-1 cursor-pointer"
+          class="course-card relative block bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all duration-200 transform hover:-translate-y-1"
           data-year={course.year}
-          onclick={`window.location.href='${course.slug}'`}
         >
-          <h3 class="text-xl font-semibold mb-2 text-gray-900">{course.title}</h3>
+          <h3 class="text-xl font-semibold mb-2 text-gray-900"><a href={course.slug} class="hover:text-blue-600 hover:underline after:absolute after:inset-0">{course.title}</a></h3>
           
           <p class="text-gray-600 mb-1">
             {course.school_www ? (
-              <span 
-                class="text-blue-600 hover:underline cursor-pointer"
-                onclick={`event.stopPropagation(); window.open('${course.school_www.startsWith('http') ? course.school_www : `https://${course.school_www}`}', '_blank');`}
-              >
+              <a class="relative text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer"
+                 href={course.school_www.startsWith('http') ? course.school_www : `https://${course.school_www}`}>
                 {course.school}
-              </span>
+              </a>
             ) : (
               <span>{course.school}</span>
             )}

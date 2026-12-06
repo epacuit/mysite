@@ -100,6 +100,11 @@ content:
         required: true
         description: Publication venue and other text displayed between the authors and year.
 
+      - name: display_citation
+        label: Displayed citation override
+        type: text
+        description: Optional. Replaces the full venue and year line on the publications page. Use asterisks for italics.
+
       - name: journal
         label: Journal
         type: string
@@ -152,6 +157,25 @@ content:
         label: Project website
         type: string
         description: Full https:// URL for a related project page.
+
+      - name: links
+        label: Additional links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Link text
+            type: string
+            required: true
+          - name: url
+            label: URL
+            type: string
+            required: true
+
+      - name: bibtex
+        label: Custom BibTeX
+        type: text
+        description: Leave empty to generate the citation from the publication metadata.
 
       - name: additionaldata
         label: Additional notes
@@ -317,6 +341,25 @@ content:
               media: course_syllabi
               extensions: [pdf]
               rename: safe
+
+      - name: links
+        label: Additional links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Link text
+            type: string
+            required: true
+          - name: url
+            label: URL
+            type: string
+            required: true
+
+      - name: front_page
+        label: Featured on front page
+        type: boolean
+        default: false
 
       - name: past_semesters
         label: Past semesters

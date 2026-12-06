@@ -38,6 +38,35 @@ Before publishing, validate the content and create a production build:
 npm run check
 ```
 
+## Local site editor
+
+The private editor lives in the Git-ignored `scripts/manager/` folder on this computer. The launch command requires that local folder.
+
+From this directory, run:
+
+```bash
+npm run manage
+```
+
+Open the **Site editor** address printed in the terminal, normally <http://127.0.0.1:4330/manage/>. The same server provides the local website preview. Stop it with `Ctrl+C`.
+
+| Section | What you can do |
+| --- | --- |
+| Papers | Search by title, author, year or venue. Review homepage placement, displayed citations, abstracts and resource links. Filter for missing PDFs or abstracts, or for repeated BibTeX keys. |
+| Teaching | Edit UMD course descriptions, semesters, websites, syllabi and extra links. Choose **Earlier institutions** to edit the existing CSV archive. |
+| Short courses | Edit an ESSLLI or NASSLLI course, then select a lecture in the preview to edit its notes or slides. |
+| Homepage | Review featured papers and courses alongside visible announcements. Open an entry to change it, or choose **Hidden announcements** to bring one back. |
+
+**View live inventory** reads the published page from pacuit.org on demand. The main inventory reads your local files. An entry's **Local page** link opens the actual Astro rendering of the saved content. The editor works offline for local edits.
+
+**To correct a citation**, open the paper. Edit its bibliographic details for the standard formatting, or enter a **Displayed citation override** to supply the exact venue line, including the year. Under **BibTeX**, paste a complete entry or use the generated citation as a starting point. Clearing the custom entry restores automatic generation.
+
+**To feature an entry**, select **Featured on front page**. For papers, use **Homepage display settings** to set the blurb and title link. Featured UMD courses link to their course descriptions. The Homepage view lists the resulting selections.
+
+**To attach a PDF**, choose an existing file in the PDF field, enter its URL, or use **Add a PDF to this folder**. Uploading copies the file into the repository immediately. **Save locally** writes the reference into the selected entry. Course website and syllabus lists have move buttons. Their first entries supply the main public buttons.
+
+Saves go to the existing Markdown/YAML or CSV source. The editor detects edits made to the same file since you opened it. Review your Git diff, run `npm run check`, then commit and push when ready to publish. The editor starts only with `npm run manage`. Its save and upload routes are absent from the deployed site.
+
 ## The usual update workflow
 
 1. Run `git status` and make sure you understand any existing changes.

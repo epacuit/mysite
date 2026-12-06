@@ -5,7 +5,7 @@ import Papa from 'papaparse';
 import fs from 'fs/promises';
 import path from 'path';
 import matter from 'gray-matter';
-import { getCourseFileUrl } from '../utils/courseFiles.js';
+import { getTeachingSemesters, getCourseWebsite, getCourseFileUrl } from '../utils/courseFiles.js';
 
 // Read all course markdown files from data/courses
 const coursesDir = path.join(process.cwd(), 'data', 'courses');
@@ -42,16 +42,7 @@ undergradCourses.sort(sortByCourseNumber);
 gradCourses.sort(sortByCourseNumber);
 
 // Get current semester based on date
-const today = new Date();
-const month = today.getMonth() + 1;
-const year = today.getFullYear();
-
-let currentSemesters = [];
-if (month >= 5 && month <= 12) {
-  currentSemesters = [`Fall ${year}`, `Spring ${year + 1}`];
-} else {
-  currentSemesters = [`Spring ${year}`, `Fall ${year - 1}`];
-}
+const currentSemesters = getTeachingSemesters();
 
 // Read past courses CSV
 const csvPath = path.join(process.cwd(), 'data', 'past_courses.csv');
@@ -97,8 +88,8 @@ const pastCoursesBySchool = pastCourses.reduce((acc, course) => {
                           Syllabus ({course.data.syllabus[0].sem})
                         </a>
                       )}
-                      {course.data.website?.[0]?.www && (
-                        <a href={course.data.website[0].www} 
+                      {getCourseWebsite(course.data) && (
+                        <a href={getCourseWebsite(course.data)}
                            target="_blank" 
                            rel="noopener noreferrer"
                            class="inline-flex items-center px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded text-sm">

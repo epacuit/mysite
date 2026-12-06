@@ -1,18 +1,9 @@
 ---
+import { cleanText, generateBibtex, getPdfUrl, getPublicationDetails, getPublicationResources,
+  processMarkdown, publicationAnchor, topicOptions, typeLabels, typeOptions } from '../utils/publications.js';
 import Layout from '../layouts/Layout.astro';
 
 const publications = Object.values(import.meta.glob('../../data/pubs/**/*.md', { eager: true }));
-
-const typeOptions = [
-  { key: 'book', filterLabel: 'Books', itemLabel: 'Book' },
-  { key: 'journal', filterLabel: 'Articles', itemLabel: 'Journal article' },
-  { key: 'chapter', filterLabel: 'Chapters', itemLabel: 'Book chapter' },
-  { key: 'proceedings', filterLabel: 'Proceedings', itemLabel: 'Proceedings' },
-  { key: 'encyclopedia', filterLabel: 'Encyclopedia', itemLabel: 'Encyclopedia entry' },
-  { key: 'manuscript', filterLabel: 'Working papers', itemLabel: 'Working paper' },
-];
-const typeLabels = Object.fromEntries(typeOptions.map(option => [option.key, option.itemLabel]));
-const topicOptions = ['Logic', 'Game Theory', 'Social Choice Theory'];
 
 const sortedPubs = publications.sort((a, b) => {
   const yearDifference = Number(b.frontmatter.year) - Number(a.frontmatter.year);
@@ -25,104 +16,6 @@ const publicationsByYear = allYears.map(year => ({
   publications: sortedPubs.filter(pub => Number(pub.frontmatter.year) === year),
 }));
 
-function cleanText(value) {
-  return typeof value === 'string' ? value.trim() : '';
-}
-
-function processMarkdown(text) {
-  return cleanText(text).replace(/\*([^*]+)\*/g, '<em>$1</em>');
-}
-
-function getPdfUrl(pub) {
-  const file = pub.frontmatter.file;
-  if (!file) return null;
-  if (typeof file === 'string' && /^(?:https?:\/\/|\/)/.test(file)) return file;
-
-  const parts = pub.file.split('/');
-  const pubsIndex = parts.indexOf('pubs');
-  const relativeDirectory = parts.slice(pubsIndex + 1, -1).join('/');
-  let filename;
-
-  if (typeof file === 'object' && file.name) filename = file.name;
-  else if (file === true) filename = parts.at(-1).replace(/\.md$/, '.pdf');
-  else if (typeof file === 'string') filename = file;
-  else return null;
-
-  const relativePath = relativeDirectory ? `${relativeDirectory}/${filename}` : filename;
-  return `/api/files/pubs/${relativePath}`;
-}
-
-function removeRepeatedTitle(citation, title) {
-  if (!citation || !title) return citation;
-  const titleIndex = citation.toLocaleLowerCase().indexOf(title.toLocaleLowerCase());
-  if (titleIndex === -1) return citation;
-  const afterTitle = citation.slice(titleIndex + title.length).replace(/^[\s,.;:–—-]+/, '').trim();
-  return afterTitle || citation;
-}
-
-function appendYear(text, year) {
-  if (!year) return text;
-  if (!text) return String(year);
-  return new RegExp(`\\b${year}\\b`).test(text) ? text : `${text}, ${year}`;
-}
-
-function getPublicationDetails(frontmatter) {
-  const year = Number(frontmatter.year);
-  const citation = cleanText(frontmatter.citation);
-
-  if (frontmatter.type === 'journal') {
-    const journal = cleanText(frontmatter.journal) || citation;
-    const volume = cleanText(String(frontmatter.volume ?? ''));
-    const number = cleanText(String(frontmatter.number ?? ''));
-    const pages = cleanText(String(frontmatter.pages ?? ''));
-    const details = [];
-    if (journal) details.push(`<em>${journal}</em>`);
-    if (volume) details.push(number ? `${volume}(${number})` : volume);
-    if (pages) details.push(`pp. ${pages}`);
-    return appendYear(details.join(', '), year);
-  }
-
-  let details = citation;
-  if (frontmatter.type === 'book') {
-    details = cleanText(frontmatter.publisher) || removeRepeatedTitle(citation, cleanText(frontmatter.title));
-  } else if (!details) {
-    details = cleanText(frontmatter.bookname) || cleanText(frontmatter.publisher);
-  }
-
-  return appendYear(processMarkdown(details), year);
-}
-
-function normalizeAuthorsForBibtex(authors) {
-  return cleanText(authors).replace(/, and/g, ' and').replace(/,/g, ' and');
-}
-
-function generateBibtex(frontmatter) {
-  const authors = normalizeAuthorsForBibtex(frontmatter.authors);
-  const authorSurnames = authors.split(' and ').map(author => author.trim().split(/\s+/).at(-1));
-  const citationKey = `${authorSurnames.join('')}${frontmatter.year}`;
-  const bibtexTypes = {
-    book: '@book',
-    chapter: '@incollection',
-    encyclopedia: '@incollection',
-    journal: '@article',
-    manuscript: '@misc',
-    proceedings: '@inproceedings',
-  };
-  const fields = [
-    `  author = {${authors}}`,
-    `  title = {${frontmatter.title}}`,
-  ];
-
-  if (frontmatter.bookname) fields.push(`  booktitle = {${frontmatter.bookname}}`);
-  if (frontmatter.journal) fields.push(`  journal = {${frontmatter.journal}}`);
-  if (frontmatter.publisher) fields.push(`  publisher = {${frontmatter.publisher}}`);
-  if (frontmatter.volume) fields.push(`  volume = {${frontmatter.volume}}`);
-  if (frontmatter.number) fields.push(`  number = {${frontmatter.number}}`);
-  if (frontmatter.pages) fields.push(`  pages = {${frontmatter.pages}}`);
-  fields.push(`  year = {${frontmatter.year}}`);
-
-  return `${bibtexTypes[frontmatter.type] || '@misc'}{${citationKey},\n${fields.join(',\n')}\n}`;
-}
 
 ---
 
@@ -186,13 +79,7 @@ function generateBibtex(frontmatter) {
               const bibtexId = `bibtex-${publicationId}`;
               const bibtexTextId = `bibtex-text-${publicationId}`;
               const primaryUrl = frontmatter.publisherlink || frontmatter.preprintlink || pdfUrl || frontmatter.website;
-              const resources = [
-                pdfUrl && { label: 'PDF', url: pdfUrl, kind: 'pdf' },
-                frontmatter.publisherlink && { label: 'Publisher', url: frontmatter.publisherlink, kind: 'external' },
-                frontmatter.preprintlink && { label: 'Preprint', url: frontmatter.preprintlink, kind: 'external' },
-                frontmatter.code && { label: 'Code', url: frontmatter.code, kind: 'external' },
-                frontmatter.website && { label: 'Website', url: frontmatter.website, kind: 'external' },
-              ].filter(Boolean);
+              const resources = getPublicationResources(pub);
               const additionalData = Array.isArray(frontmatter.additionaldata)
                 ? frontmatter.additionaldata
                 : cleanText(frontmatter.additionaldata) ? [frontmatter.additionaldata] : [];
@@ -200,6 +87,7 @@ function generateBibtex(frontmatter) {
               return (
                 <article
                   class="publication-item"
+                  id={publicationAnchor(pub.file)}
                   data-publication
                   data-year={year}
                   data-type={frontmatter.type}
@@ -253,7 +141,7 @@ function generateBibtex(frontmatter) {
                   </div>
 
                   {frontmatter.abstract && (
-                    <div id={abstractId} class="publication-detail abstract-detail" hidden><p>{frontmatter.abstract}</p></div>
+                    <div id={abstractId} class="publication-detail abstract-detail" hidden>{frontmatter.abstract.split(/(?:<br\s*\/?\s*>\s*)+|\n\s*\n/i).filter(Boolean).map(paragraph => <p>{paragraph}</p>)}</div>
                   )}
 
                   <div id={bibtexId} class="publication-detail bibtex-detail" hidden>
@@ -323,6 +211,7 @@ function generateBibtex(frontmatter) {
   .detail-toggle[aria-expanded="true"] .detail-chevron { transform: rotate(180deg); }
   .publication-detail { margin-top: 1rem; border: 1px solid #e5e7eb; border-radius: 0.65rem; background: #f9fafb; }
   .abstract-detail { padding: 1rem 1.15rem; border-left: 3px solid #93c5fd; color: #374151; font-size: 0.95rem; line-height: 1.7; }
+  .abstract-detail p + p { margin-top: 0.75rem; }
   .bibtex-detail { overflow: hidden; }
   .bibtex-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.65rem 0.85rem; border-bottom: 1px solid #e5e7eb; color: #4b5563; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.025em; }
   .copy-bibtex { padding: 0.25rem 0.55rem; border: 1px solid #d1d5db; border-radius: 0.35rem; background: #fff; color: #374151; font-size: 0.8rem; font-weight: 650; cursor: pointer; }

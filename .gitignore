@@ -45,6 +45,9 @@ netlify/functions/.cache/
 # Local data that shouldn't be in repo (if any)
 # /data/private/
 
+# Private, local-only website editor
+/scripts/manager/
+
 # OS generated files
 Thumbs.db
 Desktop.ini

@@ -5,7 +5,7 @@ import path from 'path';
 import fs from 'fs/promises';
 import matter from 'gray-matter';
 import { marked } from 'marked';
-import { getCourseFileUrl } from '../../utils/courseFiles.js';
+import { getCourseWebsite, getCourseFileUrl } from '../../utils/courseFiles.js';
 
 export const prerender = true;
 
@@ -67,8 +67,8 @@ const syllabusUrl = getCourseFileUrl(data.syllabus?.[0]?.file);
     <!-- Course Resources -->
     <section class="mb-8">
       <div class="course-resource-links">
-        {data.website?.[0]?.www && (
-          <a href={data.website[0].www} 
+        {getCourseWebsite(data) && (
+          <a href={getCourseWebsite(data)}
              target="_blank" 
              rel="noopener noreferrer"
              class="course-resource-link course-resource-link--primary">
@@ -89,6 +89,9 @@ const syllabusUrl = getCourseFileUrl(data.syllabus?.[0]?.file);
             Syllabus ({data.syllabus[0].sem})
           </a>
         )}
+        {(data.links || []).map(link => (
+          <a class="course-resource-link course-resource-link--secondary" href={link.url}>{link.label}</a>
+        ))}
       </div>
     </section>
 
