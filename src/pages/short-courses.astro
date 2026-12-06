@@ -52,7 +52,7 @@ const allYears = [...new Set(courses.map(c => c.year))].sort((a, b) => parseInt(
 ---
 
 <Layout title="Short Courses - Eric Pacuit" activePage="short-courses">
-  <div>
+  <div class="max-w-4xl">
     <!-- Header Section -->
     <div class="mb-8">
       <h1 class="text-4xl font-bold mb-4">Short Courses</h1>
@@ -68,14 +68,17 @@ const allYears = [...new Set(courses.map(c => c.year))].sort((a, b) => parseInt(
       <div class="flex items-center flex-wrap gap-2">
         <span class="text-gray-600 mr-2">Year:</span>
         <button
-          id="all-years-btn"
-          class="year-filter-btn px-3 py-1 text-sm border border-gray-300 rounded-md hover:bg-gray-50 transition-colors active"
+          type="button"
+          aria-pressed="true"
+          class="year-filter-btn px-3 py-1 text-sm border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
           data-year="all"
         >
           All
         </button>
         {allYears.map(year => (
           <button
+            type="button"
+            aria-pressed="false"
             class="year-filter-btn px-3 py-1 text-sm border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
             data-year={year}
           >
@@ -85,103 +88,74 @@ const allYears = [...new Set(courses.map(c => c.year))].sort((a, b) => parseInt(
       </div>
     </div>
 
-    <!-- Course Cards Grid -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      {courses.map(course => (
-        <div
-          class="course-card relative block bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all duration-200 transform hover:-translate-y-1"
-          data-year={course.year}
-        >
-          <h3 class="text-xl font-semibold mb-2 text-gray-900"><a href={course.slug} class="hover:text-blue-600 hover:underline after:absolute after:inset-0">{course.title}</a></h3>
-          
-          <p class="text-gray-600 mb-1">
-            {course.school_www ? (
-              <a class="relative text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer"
-                 href={course.school_www.startsWith('http') ? course.school_www : `https://${course.school_www}`}>
-                {course.school}
-              </a>
-            ) : (
-              <span>{course.school}</span>
-            )}
-          </p>
-          
-          <p class="text-sm text-gray-500">{course.dates}</p>
-          <p class="text-sm text-gray-500">{course.venue}</p>
-        </div>
-      ))}
-    </div>
+    {allYears.map(year => (
+      <section class="course-year" data-course-year={year} aria-labelledby={`courses-${year}`}>
+        <h2 id={`courses-${year}`} class="text-2xl font-semibold">{year}</h2>
+        <ul class="space-y-4">
+          {courses.filter(course => course.year === year).map(course => (
+            <li class="course-card">
+              <h3 class="text-xl font-semibold leading-snug">
+                <a href={course.slug} class="text-blue-700 hover:underline">{course.title}</a>
+              </h3>
+              <p class="mt-1 text-base leading-normal text-gray-600">
+                {course.school_www ? (
+                  <a class="text-blue-600 hover:underline" target="_blank" rel="noopener noreferrer"
+                     href={course.school_www.startsWith('http') ? course.school_www : `https://${course.school_www}`}>
+                    {course.school}
+                  </a>
+                ) : course.school}
+                {course.venue && <span> · {course.venue}</span>}
+                {course.dates && <span> · {course.dates}</span>}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
 
   <style>
-    .year-filter-btn.active {
-      background-color: rgb(59 130 246);
+    .year-filter-btn[aria-pressed='true'] {
+      background-color: #2563eb;
+      border-color: #2563eb;
       color: white;
-      border-color: rgb(59 130 246);
     }
-    
-    .year-filter-btn.active:hover {
-      background-color: rgb(37 99 235);
+
+    .course-year {
+      display: grid;
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+      gap: 0.5rem 1.5rem;
+      padding-block: 1.25rem;
+      border-top: 1px solid #d1d5db;
     }
-    
-    .course-card {
-      display: block;
-    }
-    
-    .course-card.hidden {
-      display: none;
+
+    .course-year[hidden] { display: none; }
+
+    @media (max-width: 40rem) {
+      .course-year { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 
   <script>
-    // Year filter functionality
-    document.addEventListener('DOMContentLoaded', () => {
-      const filterButtons = document.querySelectorAll('.year-filter-btn');
-      const courseCards = document.querySelectorAll('.course-card');
-      const allYearsBtn = document.getElementById('all-years-btn');
-      
-      let selectedYears = new Set();
-      
-      filterButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const year = btn.dataset.year;
-          
-          if (year === 'all') {
-            // Clear all selections and show all
-            filterButtons.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
-            selectedYears.clear();
-            courseCards.forEach(card => card.classList.remove('hidden'));
-          } else {
-            // Remove 'all' selection if it exists
-            allYearsBtn?.classList.remove('active');
-            
-            // Toggle this year
-            if (btn.classList.contains('active')) {
-              btn.classList.remove('active');
-              selectedYears.delete(year);
-            } else {
-              btn.classList.add('active');
-              selectedYears.add(year);
-            }
-            
-            // If no years selected, select 'all'
-            if (selectedYears.size === 0) {
-              allYearsBtn?.classList.add('active');
-              courseCards.forEach(card => card.classList.remove('hidden'));
-            } else {
-              // Filter courses
-              courseCards.forEach(card => {
-                const cardYear = card.dataset.year;
-                if (selectedYears.has(cardYear)) {
-                  card.classList.remove('hidden');
-                } else {
-                  card.classList.add('hidden');
-                }
-              });
-            }
-          }
-        });
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.year-filter-btn');
+    const sections = document.querySelectorAll<HTMLElement>('[data-course-year]');
+    const selectedYears = new Set<string>();
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const year = button.dataset.year!;
+        if (year === 'all') selectedYears.clear();
+        else if (selectedYears.has(year)) selectedYears.delete(year);
+        else selectedYears.add(year);
+
+        for (const section of sections) {
+          section.hidden = selectedYears.size > 0 && !selectedYears.has(section.dataset.courseYear!);
+        }
+        for (const option of buttons) {
+          const value = option.dataset.year!;
+          option.setAttribute('aria-pressed', String(value === 'all' ? selectedYears.size === 0 : selectedYears.has(value)));
+        }
       });
-    });
+    }
   </script>
 </Layout>
