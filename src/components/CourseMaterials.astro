@@ -1,0 +1,16 @@
+---
+const { items } = Astro.props;
+---
+<ul class="materials">
+  {items.map(({ label, href, format }) => (
+    <li><a href={href}>{label}</a>{format && <small>{format}</small>}</li>
+  ))}
+</ul>
+
+<style>
+  .materials { list-style: none; margin: 0; padding: 0; }
+  .materials li + li { margin-top: .3rem; }
+  a { color: #1d4ed8; text-decoration: underline; text-decoration-color: #aabde0; text-underline-offset: .16em; }
+  a:hover { text-decoration-color: currentColor; }
+  small { margin-left: .55rem; color: #59636e; font: .75rem system-ui, sans-serif; }
+</style>
