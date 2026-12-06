@@ -56,7 +56,7 @@ const currentUrl = new URL(Astro.url.pathname, `${siteUrl}/`).href;
   <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body class="bg-white font-serif text-xl">
-  <div class="flex flex-col lg:flex-row min-h-screen">
+  <div class="site-frame min-h-screen">
     <!-- Mobile header -->
     <div class="lg:hidden border-b border-gray-200 p-4 flex items-center justify-between">
       <h1 class="text-3xl font-bold">Eric Pacuit</h1>
@@ -104,8 +104,7 @@ const currentUrl = new URL(Astro.url.pathname, `${siteUrl}/`).href;
       </div>
     </div>
     
-    <!-- Sidebar with MORE LEFT PADDING -->
-    <aside class="hidden lg:block lg:w-80 pl-16 pr-0 py-8 flex-shrink-0">
+    <aside class="hidden lg:block">
       <h1 class="text-4xl font-bold mb-8">Eric Pacuit</h1>
       <nav class="space-y-2 text-2xl">
         <a href="/" class={`block px-4 py-2 rounded transition-colors ${
@@ -117,10 +116,10 @@ const currentUrl = new URL(Astro.url.pathname, `${siteUrl}/`).href;
         <a href="/teaching" class={`block px-4 py-2 rounded transition-colors ${
           activePage === 'teaching' ? 'bg-blue-600 text-white' : 'hover:bg-gray-100'
         }`}>Teaching</a>
-        <a href="/short-courses" class={`block pl-10 pr-4 py-2 rounded transition-colors ${
+        <a href="/short-courses" class={`block pl-7 pr-3 py-2 rounded transition-colors ${
           activePage === 'short-courses' ? 'bg-blue-600 text-white' : 'hover:bg-gray-100'
         }`}>Short Courses</a>
-        <a href="/tutorials" class={`block pl-10 pr-4 py-2 rounded transition-colors ${
+        <a href="/tutorials" class={`block pl-7 pr-3 py-2 rounded transition-colors ${
           activePage === 'tutorials' ? 'bg-blue-600 text-white' : 'hover:bg-gray-100'
         }`}>Tutorials</a>
         <a href="/software" class={`block px-4 py-2 rounded transition-colors ${
@@ -133,7 +132,7 @@ const currentUrl = new URL(Astro.url.pathname, `${siteUrl}/`).href;
     </aside>
     
     <!-- Content -->
-    <main class="flex-1 p-6 lg:pl-20 lg:pr-64 lg:py-12 lg:mt-12">
+    <main class="site-content">
       <slot />
     </main>
   </div>
@@ -164,5 +163,25 @@ const currentUrl = new URL(Astro.url.pathname, `${siteUrl}/`).href;
 <style>
   body {
     font-family: 'Source Serif 4', Georgia, serif;
+  }
+
+  .site-content {
+    min-width: 0;
+    padding: 1.5rem clamp(1rem, 4vw, 2rem) 3rem;
+  }
+
+  @media (min-width: 64rem) {
+    .site-frame {
+      display: grid;
+      grid-template-columns: clamp(13rem, 16vw, 14rem) minmax(0, 1fr);
+      column-gap: clamp(2rem, 4vw, 4rem);
+      max-width: 86rem;
+      margin-inline: auto;
+      padding: clamp(2rem, 3vw, 3rem) clamp(1.5rem, 3vw, 3rem) 4rem;
+    }
+
+    .site-content {
+      padding: 0;
+    }
   }
 </style>
