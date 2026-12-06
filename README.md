@@ -291,7 +291,7 @@ school_www: https://example.org
 ---
 ```
 
-Write the course overview below the frontmatter in `index.md`. Each `dayN.md` has its own notes and materials. For example:
+Write the course overview below the frontmatter in `index.md`. It is visible in full until you add the first lecture. Once a `dayN.md` exists, students see the schedule with a **Course overview** disclosure above it. Each lecture has its own notes and materials. For example:
 
 ```markdown
 ---

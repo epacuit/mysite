@@ -41,55 +41,61 @@ function notes(source) {
     <header class="course-header">
       <a class="back-link" href="/short-courses">← Short courses</a>
       <h1>{data.title}</h1>
-      <p class="instructors">{instructors.map((person, i) => (
+      <p class="byline">{instructors.map((person, i) => (
         <>{i > 0 && (i === instructors.length - 1 ? ' and ' : ', ')}
           {person.web ? <a href={webUrl(person.web)}>{person.name}</a> : person.name}</>
-      ))}</p>
-      <p class="logistics">
+      ))}
+        <span aria-hidden="true"> · </span>
         {data.school_www ? <a href={webUrl(data.school_www)}>{school}</a> : school}
         {data.venue && <span> · {data.venue}</span>}
       </p>
       {schedule.length > 0 && <p class="logistics">{schedule.join(' · ')}</p>}
     </header>
 
-    <div class="course-layout">
-      <nav aria-label="Course contents" class="course-nav">
-        <h2>On this page</h2>
-        <ul>
-          {hasOverview && <li><a href="#overview">Overview</a></li>}
-          {course.materials.length > 0 && <li><a href="#materials">Course materials</a></li>}
-          {lectures.map(({ day, data }) => (
-            <li><a href={`#day${day}`} aria-label={`Day ${day}: ${data.title}`}>Day {day}</a></li>
-          ))}
-        </ul>
-        {course.files.length > 0 && (
-          <a class="download" href={`/api/download-all-slides/${folder}`} download>Download course files <small>ZIP</small></a>
-        )}
-      </nav>
+    {hasOverview && (lectures.length ? (
+      <details class="course-description">
+        <summary>Course overview</summary>
+        <div id="overview"><div id="overview-section" class="notes" set:html={notes(course.content)} /></div>
+      </details>
+    ) : (
+      <section id="overview" aria-label="Course overview">
+        <div id="overview-section" class="notes" set:html={notes(course.content)} />
+      </section>
+    ))}
 
-      <div class="reader">
-        {hasOverview && (
-          <section id="overview">
-            <h2>Overview</h2>
-            <div id="overview-section" class="notes" set:html={notes(course.content)} />
-          </section>
-        )}
-        {course.materials.length > 0 && (
-          <section id="materials">
-            <h2>Course materials</h2>
-            <CourseMaterials items={course.materials} />
-          </section>
+    {lectures.length > 0 && (
+      <section class="schedule" aria-label="Lecture schedule">
+        {(lectures.length > 1 || course.materials.length > 0 || course.files.length > 0) && (
+          <nav class="course-nav" aria-label="Course shortcuts">
+            {lectures.length > 1 && <ul>
+              {lectures.map(({ day, data }) => (
+                <li><a href={`#day${day}`} aria-label={`Day ${day}: ${data.title}`}>Day {day}</a></li>
+              ))}
+            </ul>}
+            {course.materials.length > 0 && <a href="#materials">Course materials</a>}
+            {course.files.length > 0 && <a class="download" href={`/api/download-all-slides/${folder}`} download>Download course files (ZIP)</a>}
+          </nav>
         )}
         {lectures.map(({ day, data, content, materials }) => (
-          <section id={`day${day}`} aria-labelledby={`lecture-${day}`}>
-            <p class="day-date">Day {day}{data.date && <span> · {data.date}</span>}</p>
-            <h2 id={`lecture-${day}`}>{data.title}</h2>
-            {materials.length > 0 && <CourseMaterials items={materials} />}
-            {content.trim() && <div class="notes" set:html={notes(content)} />}
+          <section class="lecture" id={`day${day}`} aria-labelledby={`lecture-${day}`}>
+            <p class="when">Day {day}{data.date && <span class="date">{data.date}</span>}</p>
+            <div class="lesson">
+              <h2 id={`lecture-${day}`}>{data.title}</h2>
+              {materials.length > 0 && <CourseMaterials items={materials} />}
+              {content.trim() && <div class="notes" set:html={notes(content)} />}
+            </div>
           </section>
         ))}
-      </div>
-    </div>
+      </section>
+    )}
+
+    {course.materials.length > 0 && (
+      <section id="materials" aria-labelledby="shared-heading">
+        <h2 id="shared-heading">Course materials</h2>
+        <CourseMaterials items={course.materials} />
+        {!lectures.length && course.files.length > 0 && <a href={`/api/download-all-slides/${folder}`} download>Download course files (ZIP)</a>}
+      </section>
+    )}
   </article>
 
   <script is:inline>
@@ -102,46 +108,58 @@ function notes(source) {
 </LayoutSinglePage>
 
 <style>
-  .course-page { max-width: 61rem; margin: 0 auto; padding: 0 clamp(0rem, 2vw, 1.5rem) 4rem; color: #202833; font-size: 1.125rem; line-height: 1.55; overflow-wrap: anywhere; }
-  .back-link, .day-date, .course-nav { font-size: 1rem; }
-  a { color: #1d4ed8; }
-  a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: .16em; }
-  .course-header { padding-bottom: 1.5rem; border-bottom: 1px solid #cdd3da; }
-  h1 { max-width: 30ch; margin: 1.05rem 0 .55rem; font-size: clamp(2.1rem, 4.3vw, 3.1rem); font-weight: 600; line-height: 1.1; }
-  .instructors { margin-bottom: .45rem; }
-  .logistics, .day-date { color: #515c68; }
-  .course-layout { display: grid; grid-template-columns: 9.75rem minmax(0, 1fr); align-items: start; gap: 2.5rem; margin-top: 1.7rem; }
-  .course-nav { position: sticky; top: 1.5rem; }
-  .course-nav h2 { font-weight: 600; margin-bottom: .45rem; }
-  .course-nav li + li { margin-top: .25rem; }
-  .download { display: inline-block; margin-top: 1rem; }
-  .download small { font: .75rem system-ui, sans-serif; color: #59636e; }
-  .reader { min-width: 0; }
-  .reader section { scroll-margin-top: 1rem; }
-  .reader section + section { padding-top: 1.4rem; border-top: 1px solid #dce0e4; margin-top: 1.6rem; }
-  .reader h2 { margin-bottom: .55rem; font-weight: 600; font-size: clamp(1.45rem, 2.6vw, 1.8rem); line-height: 1.2; }
-  .day-date { margin-bottom: .25rem; }
-  .notes { margin-top: .75rem; }
-  .notes :global(p + p), .notes :global(ul), .notes :global(ol), .notes :global(blockquote), .notes :global(pre) { margin-block: .75em; }
-  .notes :global(ul), .notes :global(ol) { padding-inline-start: 1.4em; }
+  .course-page {
+    max-width: 49rem;
+    margin: 0 auto;
+    padding-bottom: 4rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+    color: #272727;
+    overflow-wrap: anywhere;
+  }
+  h1, h2 { font-size: inherit; font-weight: 650; }
+  h1 { margin: 1rem 0 .12rem; }
+  .byline, .logistics, .when, summary { color: #525252; }
+  .course-page :global(a) { color: #204c8b; text-decoration: underline; text-decoration-color: #b1c1d5; text-underline-offset: .15em; }
+  .course-page :global(a:hover), .course-page :global(a:focus-visible) { text-decoration-color: currentColor; }
+  .course-description { margin-top: .55rem; }
+  summary { width: fit-content; cursor: pointer; }
+  summary:hover, summary:focus-visible { color: #202020; }
+  #overview { max-width: 68ch; margin-block: 1rem; }
+  .schedule, #materials { margin-top: 1.25rem; }
+  .course-nav, .course-nav ul { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem 1rem; }
+  .course-nav { padding-bottom: .7rem; }
+  .download { margin-inline-start: auto; }
+  .lecture {
+    display: grid;
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    gap: 1.5rem;
+    border-top: 1px solid #ddd;
+    padding: 1rem 0;
+    scroll-margin-top: .75rem;
+  }
+  .date { display: block; }
+  .lesson { min-width: 0; }
+  .notes { margin-top: .45rem; }
+  .notes :global(p + p), .notes :global(ul), .notes :global(ol), .notes :global(blockquote), .notes :global(pre) { margin-block-start: .5em; }
+  .notes :global(ul), .notes :global(ol) { padding-inline-start: 1.35em; }
   .notes :global(ul) { list-style: disc; }
   .notes :global(ol) { list-style: decimal; }
-  .notes :global(li + li) { margin-top: .25em; }
-  .notes :global(a) { color: #1d4ed8; text-decoration: underline; text-decoration-color: #aabde0; text-underline-offset: .16em; }
-  .notes :global(a:hover) { text-decoration-color: currentColor; }
-  .notes :global(h1), .notes :global(h2), .notes :global(h3), .notes :global(h4) { font-size: 1.12em; font-weight: 600; margin: 1em 0 .4em; }
-  .notes :global(blockquote) { border-inline-start: 2px solid #cdd3da; padding-inline-start: 1rem; }
+  .notes :global(li + li) { margin-top: .15em; }
+  .notes :global(:is(h1,h2,h3,h4,h5,h6)) { font-size: inherit; font-weight: 650; margin: .75em 0 .25em; }
+  .notes :global(blockquote) { border-inline-start: 2px solid #ddd; padding-inline-start: 1rem; }
   .notes :global(pre), .notes :global(mjx-container[display="true"]) { max-width: 100%; overflow-x: auto; }
-  @media (max-width: 46rem) {
-    .course-layout { display: block; margin-top: 1rem; }
-    .course-nav { position: static; margin-bottom: 1.25rem; border-bottom: 1px solid #dce0e4; padding-bottom: .9rem; }
-    .course-nav ul { display: flex; flex-wrap: wrap; gap: .2rem 1rem; }
-    .course-nav li + li { margin: 0; }
-    .download { margin-top: .55rem; }
+  #materials { border-top: 1px solid #ddd; padding-top: 1rem; }
+  @media (max-width: 38rem) {
+    .lecture { display: block; }
+    .when { margin-bottom: .15rem; }
+    .date { display: inline; }
+    .date::before { content: ' · '; }
+    .download { margin-inline-start: 0; }
   }
   @media print {
     .course-nav, .back-link { display: none; }
-    .course-layout { display: block; }
-    .reader h2 { break-after: avoid; }
+    details::details-content { content-visibility: visible; }
+    .lecture h2 { break-after: avoid; }
   }
 </style>
