@@ -1,6 +1,6 @@
 ---
 import { cleanText, generateBibtex, getPdfUrl, getPublicationDetails, getPublicationResources,
-  processMarkdown, publicationAnchor, topicOptions, typeLabels, typeOptions } from '../utils/publications.js';
+  processMarkdown, publicationAnchor, topicOptions, typeOptions } from '../utils/publications.js';
 import Layout from '../layouts/Layout.astro';
 
 const publications = Object.values(import.meta.glob('../../data/pubs/**/*.md', { eager: true }));
@@ -77,8 +77,6 @@ const publicationsByYear = allYears.map(year => ({
               const bibtexId = `bibtex-${publicationId}`;
               const bibtexTextId = `bibtex-text-${publicationId}`;
               const primaryUrl = frontmatter.publisherlink || frontmatter.preprintlink || pdfUrl || frontmatter.website;
-              const details = getPublicationDetails(frontmatter);
-              const typeLabel = typeLabels[frontmatter.type] || frontmatter.type;
               const resources = getPublicationResources(pub);
               const additionalData = Array.isArray(frontmatter.additionaldata)
                 ? frontmatter.additionaldata
@@ -100,10 +98,7 @@ const publicationsByYear = allYears.map(year => ({
                   </h3>
 
                   <p class="publication-authors">{frontmatter.authors}</p>
-                  <p class="publication-venue">
-                    <Fragment set:html={details} />
-                    {typeLabel && <>{details && ' '}<span class="publication-type">{details && '· '}{typeLabel}</span></>}
-                  </p>
+                  <p class="publication-venue" set:html={getPublicationDetails(frontmatter)}></p>
 
                   {additionalData.length > 0 && (
                     <div class="publication-notes">
@@ -206,7 +201,6 @@ const publicationsByYear = allYears.map(year => ({
   .year-publications { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
   .publication-title { margin: 0; color: #1f2937; font-size: 1.2rem; line-height: 1.4; }
   .publication-title a { color: #1d4ed8; }
-  .publication-type { display: inline-block; }
   .publication-authors { margin-top: 0.35rem; color: #374151; font-size: 1rem; line-height: 1.55; }
   .publication-venue { margin-top: 0.15rem; color: #6b7280; font-size: 0.95rem; line-height: 1.55; }
   .publication-notes, .publication-detail { border-radius: 0.5rem; background: #f9fafb; }
@@ -245,7 +239,7 @@ const publicationsByYear = allYears.map(year => ({
   }
 
   @media print {
-    .publication-toolbar, .publication-actions, .publication-detail, .publication-type, .year-heading span { display: none !important; }
+    .publication-toolbar, .publication-actions, .publication-detail, .year-heading span { display: none !important; }
     .publication-year { margin-bottom: 2rem; break-inside: avoid; }
   }
 </style>
