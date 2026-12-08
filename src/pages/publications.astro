@@ -4,6 +4,11 @@ import { cleanText, generateBibtex, getPdfUrl, getPublicationDetails, getPublica
 import Layout from '../layouts/Layout.astro';
 
 const publications = Object.values(import.meta.glob('../../data/pubs/**/*.md', { eager: true }));
+const siteOrigin = (Astro.site ?? Astro.url).origin;
+
+function resourceHref(url: string) {
+  return url.startsWith(siteOrigin + '/') ? url.slice(siteOrigin.length) : url;
+}
 
 const sortedPubs = publications.sort((a, b) => {
   const yearDifference = Number(b.frontmatter.year) - Number(a.frontmatter.year);
@@ -108,7 +113,7 @@ const publicationsByYear = allYears.map(year => ({
 
                   <div class="publication-actions">
                     {resources.map(resource => (
-                      <a class="publication-action" href={resource.url} target="_blank" rel="noopener noreferrer">
+                      <a class="publication-action" href={resourceHref(resource.url)} target="_blank" rel="noopener noreferrer">
                         {resource.label}
                       </a>
                     ))}

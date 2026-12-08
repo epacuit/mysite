@@ -117,7 +117,7 @@ function getPublicationResources(pub) {
     { label: 'Publisher', url: data.publisherlink },
     { label: 'Preprint', url: data.preprintlink },
     { label: 'Code', url: data.code },
-    { label: 'Website', url: data.website },
+    { label: data.type === 'book' ? 'Book page' : 'Website', url: data.website },
     ...(data.links || []),
   ].filter(resource => resource?.url && resource?.label);
 }

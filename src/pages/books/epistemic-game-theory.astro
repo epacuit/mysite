@@ -1,0 +1,34 @@
+---
+import BookPage from '../../layouts/BookPage.astro';
+import { frontmatter as book } from '../../../data/pubs/epistemic-game-theory.md';
+import { frontmatter as encyclopediaEntry } from '../../../data/pubs/epistemic-foundations-of-game-theory.md';
+
+export const prerender = true;
+---
+
+<BookPage
+  book={book}
+  description="Epistemic Game Theory by Paolo Galeazzi, Eric Pacuit, and Olivier Roy. Book information, the online appendix, and related lectures and reading."
+  cover="/images/epistemic-game-theory-cover.jpg"
+  coverWidth={430}
+  coverHeight={648}
+>
+  <Fragment slot="links">
+    {book.publisherlink && <li><a href={book.publisherlink}>Publisher’s website</a></li>}
+    {book.links?.map(link => <li><a href={link.url}>{link.label}</a></li>)}
+  </Fragment>
+
+  <section aria-label="About the book">
+    <p>What should I do when my best choice depends on yours, and your choice depends on what you think I will do? In this book, we ask what assumptions about players’ beliefs and rationality underlie familiar predictions in game theory.</p>
+    <p>We examine Nash equilibrium and rationalizability, the interpretation of mixed strategies, and how players reason in games that unfold over time. We also consider correlated beliefs and experiments on how many steps of reasoning people actually use.</p>
+    <p>The online appendix expands the background on decision theory, games, and beliefs. It includes a worked example showing how to interpret a mixed-strategy equilibrium in terms of players’ beliefs.</p>
+  </section>
+
+  <section>
+    <h2>Related reading and lectures</h2>
+    <ul>
+      <li><a href={encyclopediaEntry.publisherlink}>{encyclopediaEntry.title}</a> is a survey by Eric Pacuit and Olivier Roy in the <em>Stanford Encyclopedia of Philosophy</em>.</li>
+      <li><a href="/esslli2012/epgmth/">Epistemic Game Theory at ESSLLI 2012</a> includes slides from the five lectures Eric Pacuit and Olivier Roy taught in Opole.</li>
+    </ul>
+  </section>
+</BookPage>
