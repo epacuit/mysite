@@ -1,7 +1,10 @@
 ---
 import BookPage from '../../layouts/BookPage.astro';
+import LectureSlides from '../../components/LectureSlides.astro';
 import { frontmatter as book } from '../../../data/pubs/epistemic-game-theory.md';
 import { frontmatter as encyclopediaEntry } from '../../../data/pubs/epistemic-foundations-of-game-theory.md';
+import slideList from '../../../data/epistemic-game-theory-slides.yaml?raw';
+import { parse } from 'yaml';
 
 export const prerender = true;
 ---
@@ -16,6 +19,7 @@ export const prerender = true;
   <Fragment slot="links">
     {book.publisherlink && <li><a href={book.publisherlink}>Publisher’s website</a></li>}
     {book.links?.map(link => <li><a href={link.url}>{link.label}</a></li>)}
+    <li><a href="#lecture-slides">Lecture slides</a></li>
   </Fragment>
 
   <section aria-label="About the book">
@@ -23,6 +27,8 @@ export const prerender = true;
     <p>We examine Nash equilibrium and rationalizability, the interpretation of mixed strategies, and how players reason in games that unfold over time. We also consider correlated beliefs and experiments on how many steps of reasoning people actually use.</p>
     <p>The online appendix expands the background on decision theory, games, and beliefs. It includes a worked example showing how to interpret a mixed-strategy equilibrium in terms of players’ beliefs.</p>
   </section>
+
+  <LectureSlides decks={parse(slideList)} base="/books/epistemic-game-theory/slides/" />
 
   <section>
     <h2>Related reading and lectures</h2>

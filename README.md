@@ -117,6 +117,7 @@ Pages CMS is configured with content merging enabled so additional frontmatter f
 | Announcements on the home page | `data/announcements.yaml` |
 | Recent publications on the home page | Publication Markdown files in `data/pubs/` |
 | Full publications list | `data/pubs/*.md` |
+| Epistemic Game Theory lecture slides | Titles and display order in `data/epistemic-game-theory-slides.yaml`, PDFs in `public/books/epistemic-game-theory/slides/` |
 | UMD courses | `data/courses/*.md` |
 | Course syllabi | `data/courses/*.pdf` |
 | Earlier courses at other institutions | `data/past_courses.csv` |

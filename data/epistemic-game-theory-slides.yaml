@@ -1,0 +1,27 @@
+- label: Primer
+  title: Just Enough Game Theory
+  file: 00-just-enough-game-theory.pdf
+- label: Lecture 1
+  title: What Is Epistemic Game Theory?
+  file: 01-introduction.pdf
+- label: Lecture 2
+  title: Background
+  file: 02-background.pdf
+- label: Lecture 3
+  title: Nash Equilibrium and the Epistemic Interpretation of Mixed Actions
+  file: 03-nash-equilibrium.pdf
+- label: Lecture 4
+  title: The Fundamental Theorem of Epistemic Game Theory
+  file: 04-fundamental-theorem.pdf
+- label: Lecture 5
+  title: Correlations and Beliefs in Correlations
+  file: 05-correlations.pdf
+- label: Lecture 6
+  title: Dynamic Games and Subgame Perfect Equilibrium
+  file: 06-dynamic-games.pdf
+- label: Lecture 7
+  title: Levels of Strategic Reasoning
+  file: 07-strategic-thinking.pdf
+- label: Lecture 8
+  title: Conclusion
+  file: 08-conclusion.pdf

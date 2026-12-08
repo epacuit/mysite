@@ -1,0 +1,68 @@
+---
+interface Props {
+  decks: { label: string; title: string; file: string }[];
+  base: string;
+}
+const { decks, base } = Astro.props;
+---
+
+<section id="lecture-slides" aria-labelledby="lecture-slides-heading">
+  <h2 id="lecture-slides-heading">Lecture slides</h2>
+  <p class="instructions">Select a title to read the slides here. Use the left and right arrow keys to move between slides.</p>
+  <ol class="deck-list" role="list">
+    {decks.map(({ label, title, file }) => (
+      <li>
+        <div class="deck-row">
+          <a class="deck-link" href={base + file} data-title={title}>
+            <span class="deck-label">{label}</span><span>{title}</span>
+          </a>
+          <a class="download" href={base + file} download={file} aria-label={`Download ${title} (PDF)`}>Download PDF</a>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div id="slide-reader" role="region" aria-label="Slide reader" tabindex="-1" hidden>
+    <div class="slide-stage" aria-busy="false"></div>
+    <p class="reader-message" role="status" hidden></p>
+    <div class="slide-tools">
+      <button type="button" data-previous>← Previous</button>
+      <output aria-label="Slide number"></output>
+      <button type="button" data-next>Next →</button>
+      <button type="button" data-fullscreen hidden>Full screen</button>
+      <button type="button" data-close>Close</button>
+    </div>
+  </div>
+</section>
+
+<script src="../scripts/lectureSlides.ts"></script>
+
+<style>
+  #lecture-slides { scroll-margin-top: 1rem; }
+  .instructions { margin-bottom: 1rem; color: var(--color-gray-600); font-size: 1rem; }
+  .deck-list { list-style: none; margin: 0; padding: 0; }
+  .deck-list > li + li { margin-top: 0.85rem; }
+  .deck-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1.25rem; }
+  .deck-link { display: grid; grid-template-columns: 4.7rem minmax(0, 1fr); align-items: baseline; line-height: 1.4; }
+  .deck-label, .download { font-size: 0.95rem; }
+  .deck-label { color: var(--color-gray-600); }
+  .download { flex: none; }
+  #slide-reader { margin-block: 0.75rem 1.2rem; background: white; }
+  #slide-reader:focus-visible { outline: 2px solid var(--color-blue-600); outline-offset: 3px; }
+  .slide-stage { aspect-ratio: 16 / 9; background: #fafafa; outline: 1px solid #e5e7eb; outline-offset: -1px; }
+  .slide-stage :global(canvas) { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .slide-tools { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.25rem 1rem; padding-block: 0.5rem; font-size: 0.95rem; }
+  .slide-tools button { cursor: pointer; color: var(--color-blue-600); padding-block: 0.25rem; }
+  .slide-tools button:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: 0.15em; }
+  .slide-tools button:disabled { color: var(--color-gray-500); cursor: default; text-decoration: none; }
+  .slide-tools output { font-variant-numeric: tabular-nums; color: var(--color-gray-700); }
+  .slide-tools [data-fullscreen] { margin-inline-start: auto; }
+  .reader-message { font-size: 1rem; }
+  #slide-reader:fullscreen { display: flex; flex-direction: column; margin: 0; padding: 0.75rem; }
+  #slide-reader:fullscreen .slide-stage { flex: 1; min-height: 0; aspect-ratio: auto; }
+  @media (max-width: 34rem) {
+    .deck-link { grid-template-columns: 1fr; }
+    .deck-row { gap: 0.75rem; }
+    .slide-tools { gap: 0.15rem 0.75rem; }
+    .slide-tools [data-fullscreen] { margin-inline-start: 0; }
+  }
+</style>
