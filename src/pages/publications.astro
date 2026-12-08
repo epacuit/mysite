@@ -2,6 +2,7 @@
 import { cleanText, generateBibtex, getPdfUrl, getPublicationDetails, getPublicationResources,
   processMarkdown, publicationAnchor, resourceHref, topicOptions, typeOptions } from '../utils/publications.js';
 import Layout from '../layouts/Layout.astro';
+import BibtexCitation from '../components/BibtexCitation.astro';
 
 const publications = Object.values(import.meta.glob('../../data/pubs/**/*.md', { eager: true }));
 const siteOrigin = (Astro.site ?? Astro.url).origin;
@@ -138,12 +139,8 @@ const publicationsByYear = allYears.map(year => ({
                     <div id={abstractId} class="publication-detail abstract-detail" hidden>{frontmatter.abstract.split(/(?:<br\s*\/?\s*>\s*)+|\n\s*\n/i).filter(Boolean).map(paragraph => <p>{paragraph}</p>)}</div>
                   )}
 
-                  <div id={bibtexId} class="publication-detail bibtex-detail" hidden>
-                    <div class="bibtex-heading">
-                      <span class="entry-title">BibTeX citation</span>
-                      <button type="button" class="copy-bibtex" data-copy-target={bibtexTextId}>Copy</button>
-                    </div>
-                    <pre><code id={bibtexTextId}>{generateBibtex(frontmatter)}</code></pre>
+                  <div id={bibtexId} class="publication-detail" hidden>
+                    <BibtexCitation codeId={bibtexTextId} citation={generateBibtex(frontmatter)} />
                   </div>
                 </article>
               );
@@ -231,11 +228,6 @@ const publicationsByYear = allYears.map(year => ({
   .publication-detail { margin-top: 1rem; }
   .abstract-detail { padding: 1rem 1.15rem; color: #374151; font-size: 0.95rem; line-height: 1.7; }
   .abstract-detail p + p { margin-top: 0.75rem; }
-  .bibtex-detail { overflow: hidden; }
-  .bibtex-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.65rem 0.85rem; border-bottom: 1px solid #e5e7eb; color: #4b5563; font-size: 0.8rem; letter-spacing: 0.025em; }
-  .copy-bibtex { padding: 0.25rem 0.55rem; border: 1px solid #d1d5db; border-radius: 0.35rem; background: #fff; color: #374151; font-size: 0.8rem; font-weight: 650; cursor: pointer; }
-  .copy-bibtex:hover { border-color: #93c5fd; color: #1d4ed8; }
-  .bibtex-detail pre { max-width: 100%; margin: 0; padding: 1rem; overflow-x: auto; color: #374151; font-size: 0.78rem; line-height: 1.55; white-space: pre; scrollbar-color: #cbd5e1 #f8fafc; scrollbar-width: thin; }
   #no-publication-results { padding: 3.5rem 1rem; border: 1px dashed #d1d5db; border-radius: 0.75rem; color: #6b7280; text-align: center; }
   #no-publication-results h2 { margin-bottom: 0.35rem; color: #374151; font-size: 1.25rem; }
 
@@ -331,21 +323,6 @@ const publicationsByYear = allYears.map(year => ({
         const willOpen = panel.hidden;
         panel.hidden = !willOpen;
         button.setAttribute('aria-expanded', String(willOpen));
-      });
-    }
-
-    for (const button of document.querySelectorAll('.copy-bibtex')) {
-      button.addEventListener('click', async () => {
-        const citation = document.getElementById(button.dataset.copyTarget).textContent;
-        const originalLabel = button.textContent;
-        try {
-          await navigator.clipboard.writeText(citation);
-          button.textContent = 'Copied';
-          setTimeout(() => { button.textContent = originalLabel; }, 1800);
-        } catch (error) {
-          button.textContent = 'Copy failed';
-          setTimeout(() => { button.textContent = originalLabel; }, 1800);
-        }
       });
     }
   }

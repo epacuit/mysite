@@ -1,11 +1,11 @@
 ---
 import { getHomepageLink, resourceHref } from '../utils/publications.js';
 import Layout from '../layouts/Layout.astro';
+import InlineMarkdown from '../components/InlineMarkdown.astro';
 import {
   getVisibleAnnouncements,
   isNewAnnouncement,
   loadAnnouncements,
-  renderAnnouncementText,
 } from '../utils/announcements.js';
 
 export const prerender = true;
@@ -148,7 +148,7 @@ const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md'
                     <span class="entry-title">{title}</span>
                   )}
                   {data?.short_blurb && (
-                    <p class="mt-1 text-base leading-snug text-gray-600" set:html={renderAnnouncementText(data.short_blurb)} />
+                    <p class="mt-1 text-base leading-snug text-gray-600"><InlineMarkdown text={data.short_blurb} /></p>
                   )}
                 </li>
               );
@@ -169,7 +169,7 @@ const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md'
 					  {isNewAnnouncement(item) && (
 						<span class="inline-flex items-center px-2 py-1 text-xs font-medium bg-blue-100 text-blue-800 rounded-full mr-2">NEW</span>
 					  )}
-					  <span set:html={renderAnnouncementText(item.text)} />
+					  <span><InlineMarkdown text={item.text} /></span>
 					</div>
 				  ))}
 				</div>

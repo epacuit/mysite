@@ -1,0 +1,41 @@
+---
+interface Props {
+  citation: string;
+  codeId: string;
+}
+const { citation, codeId } = Astro.props;
+---
+
+<div class="bibtex-citation">
+  <div class="bibtex-heading">
+    <span class="entry-title">BibTeX citation</span>
+    <button type="button" class="copy-bibtex" data-copy-target={codeId} aria-live="polite">Copy</button>
+  </div>
+  <pre><code id={codeId}>{citation}</code></pre>
+</div>
+
+<style>
+  .bibtex-citation { overflow: hidden; border-radius: 0.5rem; background: #f9fafb; }
+  .bibtex-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.65rem 0.85rem; border-bottom: 1px solid #e5e7eb; color: #4b5563; font-size: 0.8rem; letter-spacing: 0.025em; }
+  .copy-bibtex { padding: 0.25rem 0.55rem; border: 1px solid #d1d5db; border-radius: 0.35rem; background: #fff; color: #374151; font-size: 0.8rem; font-weight: 650; cursor: pointer; }
+  .copy-bibtex:hover { border-color: #93c5fd; color: #1d4ed8; }
+  pre { max-width: 100%; margin: 0; padding: 1rem; overflow-x: auto; color: #374151; font-size: 0.78rem; line-height: 1.55; white-space: pre; scrollbar-color: #cbd5e1 #f8fafc; scrollbar-width: thin; }
+</style>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.copy-bibtex')) {
+    let resetLabel: number;
+    button.addEventListener('click', async () => {
+      const code = document.getElementById(button.dataset.copyTarget!);
+      if (!code) return;
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Copy failed';
+      }
+      window.clearTimeout(resetLabel);
+      resetLabel = window.setTimeout(() => { button.textContent = 'Copy'; }, 1800);
+    });
+  }
+</script>

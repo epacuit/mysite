@@ -49,10 +49,3 @@ export function isNewAnnouncement(item, now = new Date()) {
 export function getVisibleAnnouncements(items) {
   return items.filter(item => item.show !== false);
 }
-
-export function renderAnnouncementText(text) {
-  return text.replace(
-    /\[([^\]]+)\]\(([^)]+)\)/g,
-    '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">$1</a>',
-  );
-}

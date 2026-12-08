@@ -415,7 +415,7 @@ content:
         label: Announcement
         type: text
         required: true
-        description: Markdown links such as [Conference](https://example.org) are supported.
+        description: 'Use **bold**, *italics*, and [link text](https://example.org).'
 
       - name: type
         label: Type

@@ -139,7 +139,7 @@ Edit `data/announcements.yaml`. Add new announcements near the top of the file s
   show: true
 ```
 
-- `text` is required and is displayed exactly as written. Markdown-style links are supported.
+- `text` is required and supports inline Markdown, including `**bold**`, `*italics*`, and `[link text](https://example.org)`.
 - `posted` displays the **NEW** badge for 30 days. The badge disappears automatically.
 - `type` is optional and defaults to `general`. Supported types are `talk`, `course`, `conference`, `workshop`, and `general`.
 - `show: true` displays the announcement. Change it to `show: false` whenever you decide that the announcement is stale.

@@ -1,0 +1,27 @@
+---
+import { Lexer, type Token } from 'marked';
+
+interface Props {
+  text?: string;
+  tokens?: Token[];
+}
+
+const tokens = Astro.props.tokens ?? Lexer.lexInline(Astro.props.text ?? '');
+---
+
+{tokens.map(token => {
+  switch (token.type) {
+    case 'strong': return <strong><Astro.self tokens={token.tokens} /></strong>;
+    case 'em': return <em><Astro.self tokens={token.tokens} /></em>;
+    case 'codespan': return <code>{token.text}</code>;
+    case 'br': return <br />;
+    case 'link': {
+      const destination = URL.parse(token.href, Astro.url);
+      if (!destination || !['https:', 'http:', 'mailto:'].includes(destination.protocol)) {
+        return <Astro.self tokens={token.tokens} />;
+      }
+      return <a href={token.href} title={token.title} target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><Astro.self tokens={token.tokens} /></a>;
+    }
+    default: return 'text' in token ? token.text : token.raw;
+  }
+})}
