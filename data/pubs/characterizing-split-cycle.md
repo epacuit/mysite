@@ -12,12 +12,19 @@ volume: 64
 pages: 557 - 601
 publisherlink: https://doi.org/10.1007/s00355-024-01539-w
 preprintlink: https://arxiv.org/abs/2210.12503
+additionaldata:
+  - In a correction published on 20 November 2026, we give a counterexample to Theorem 8.9 and prove a revised version.
+links:
+  - label: Correction
+    url: https://doi.org/10.1007/s00355-026-01678-2
 tags:
   - Social Choice Theory
 front_page: true
 frontpage_data:
   - icon: link
-    short_blurb: (with Yifeng Ding, and Wes Holliday),  Social Choice and Welfare, 2025
+    short_blurb: >-
+      (with Yifeng Ding, and Wes Holliday), Social Choice and Welfare, 2025.
+      [Correction (2026)](https://doi.org/10.1007/s00355-026-01678-2)
     use_publisher_link: true
     use_preprint_link: false
 abstract: "A number of rules for resolving majority cycles in elections have
