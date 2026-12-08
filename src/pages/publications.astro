@@ -27,7 +27,7 @@ const publicationsByYear = allYears.map(year => ({
     </header>
 
     <section class="publication-toolbar" aria-label="Filter publications">
-      <div class="filter-row year-filter-row">
+      <div class="filter-row">
         <label class="toolbar-label" for="publication-year">Year</label>
         <select id="publication-year">
           <option value="">All years</option>
@@ -35,31 +35,29 @@ const publicationsByYear = allYears.map(year => ({
         </select>
       </div>
 
-      <div class="filter-row" data-filter-group="topic">
-        <span class="toolbar-label">Topic</span>
+      <div class="filter-row" role="group" aria-labelledby="publication-topic-label">
+        <span class="toolbar-label" id="publication-topic-label">Topic</span>
         <div class="filter-options">
-          <button type="button" class="filter-chip is-active" data-filter="topic" data-value="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-option" data-filter="topic" data-value="all" aria-pressed="true">All</button>
           {topicOptions.map(topic => (
-            <button type="button" class="filter-chip" data-filter="topic" data-value={topic} aria-pressed="false">{topic}</button>
+            <button type="button" class="filter-option" data-filter="topic" data-value={topic} aria-pressed="false">{topic}</button>
           ))}
         </div>
       </div>
 
-      <div class="filter-row" data-filter-group="type">
-        <span class="toolbar-label">Type</span>
+      <div class="filter-row" role="group" aria-labelledby="publication-type-label">
+        <span class="toolbar-label" id="publication-type-label">Type</span>
         <div class="filter-options">
-          <button type="button" class="filter-chip is-active" data-filter="type" data-value="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-option" data-filter="type" data-value="all" aria-pressed="true">All</button>
           {typeOptions.map(option => (
-            <button type="button" class="filter-chip" data-filter="type" data-value={option.key} aria-pressed="false">
+            <button type="button" class="filter-option" data-filter="type" data-value={option.key} aria-pressed="false">
               {option.filterLabel}
             </button>
           ))}
         </div>
       </div>
 
-      <div class="toolbar-footer">
-        <button type="button" id="clear-publication-filters" hidden>Clear filters</button>
-      </div>
+      <button type="button" class="publication-action" id="clear-publication-filters" hidden>Clear filters</button>
     </section>
 
     <div id="publication-results">
@@ -79,6 +77,8 @@ const publicationsByYear = allYears.map(year => ({
               const bibtexId = `bibtex-${publicationId}`;
               const bibtexTextId = `bibtex-text-${publicationId}`;
               const primaryUrl = frontmatter.publisherlink || frontmatter.preprintlink || pdfUrl || frontmatter.website;
+              const details = getPublicationDetails(frontmatter);
+              const typeLabel = typeLabels[frontmatter.type] || frontmatter.type;
               const resources = getPublicationResources(pub);
               const additionalData = Array.isArray(frontmatter.additionaldata)
                 ? frontmatter.additionaldata
@@ -93,17 +93,17 @@ const publicationsByYear = allYears.map(year => ({
                   data-type={frontmatter.type}
                   data-tags={JSON.stringify(frontmatter.tags || [])}
                 >
-                  <div class="publication-title-row">
-                    <h3>
-                      {primaryUrl ? (
-                        <a href={primaryUrl} target="_blank" rel="noopener noreferrer">{frontmatter.title}</a>
-                      ) : frontmatter.title}
-                    </h3>
-                    <span class="publication-type">{typeLabels[frontmatter.type] || frontmatter.type}</span>
-                  </div>
+                  <h3 class="publication-title">
+                    {primaryUrl ? (
+                      <a href={primaryUrl} target="_blank" rel="noopener noreferrer">{frontmatter.title}</a>
+                    ) : frontmatter.title}
+                  </h3>
 
                   <p class="publication-authors">{frontmatter.authors}</p>
-                  <p class="publication-venue" set:html={getPublicationDetails(frontmatter)}></p>
+                  <p class="publication-venue">
+                    <Fragment set:html={details} />
+                    {typeLabel && <>{details && ' '}<span class="publication-type">{details && '· '}{typeLabel}</span></>}
+                  </p>
 
                   {additionalData.length > 0 && (
                     <div class="publication-notes">
@@ -114,15 +114,6 @@ const publicationsByYear = allYears.map(year => ({
                   <div class="publication-actions">
                     {resources.map(resource => (
                       <a class="publication-action" href={resource.url} target="_blank" rel="noopener noreferrer">
-                        {resource.kind === 'pdf' ? (
-                          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path>
-                          </svg>
-                        ) : (
-                          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <path d="M14 5h5v5"></path><path d="m10 14 9-9"></path><path d="M19 14v5H5V5h5"></path>
-                          </svg>
-                        )}
                         {resource.label}
                       </a>
                     ))}
@@ -173,41 +164,66 @@ const publicationsByYear = allYears.map(year => ({
   .publications-header h1 { margin: 0 0 0.35rem; color: #111827; font-size: 2.5rem; line-height: 1.15; }
   .publications-header p { color: #6b7280; font-size: 1rem; }
 
-  .publication-toolbar { margin-bottom: 3rem; padding: 1.25rem; border: 1px solid #e5e7eb; border-radius: 0.75rem; background: #f9fafb; }
-  .toolbar-label { flex: 0 0 3.25rem; color: #4b5563; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.035em; line-height: 1.5; text-transform: uppercase; }
-  #publication-year { width: 13rem; max-width: 100%; min-height: 2.75rem; padding: 0.65rem 2rem 0.65rem 0.8rem; border: 1px solid #d1d5db; border-radius: 0.5rem; background: #fff; color: #1f2937; font-size: 1rem; line-height: 1.35; box-shadow: 0 1px 2px rgb(15 23 42 / 0.04); }
-  #publication-year:focus { border-color: #60a5fa; outline: 3px solid rgb(147 197 253 / 0.45); outline-offset: 1px; }
-  .filter-row { display: flex; align-items: center; gap: 0.75rem; margin-top: 1rem; }
-  .publication-toolbar > .filter-row:first-child { margin-top: 0; }
-  .filter-options { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-  .filter-chip { min-height: 2rem; padding: 0.3rem 0.7rem; border: 1px solid #d1d5db; border-radius: 999px; background: #fff; color: #4b5563; font-size: 0.875rem; font-weight: 600; line-height: 1.2; cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease; }
-  .filter-chip:hover { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
-  .filter-chip.is-active { border-color: #2563eb; background: #2563eb; color: #fff; }
-  .filter-chip:focus-visible, #clear-publication-filters:focus-visible, .publication-action:focus-visible, .copy-bibtex:focus-visible { outline: 3px solid rgb(147 197 253 / 0.65); outline-offset: 2px; }
-  .toolbar-footer { text-align: right; }
-  #clear-publication-filters { border: 0; background: transparent; color: #4b5563; font-size: 0.875rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
-  #clear-publication-filters:not([hidden]) { display: inline-block; margin-top: 0.75rem; }
-  #clear-publication-filters:hover { color: #1d4ed8; }
+  .publication-toolbar { margin-bottom: 2.5rem; }
+  .filter-row {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.5rem;
+  }
+  .filter-row + .filter-row { margin-top: 0.4rem; }
+  .toolbar-label { color: var(--color-gray-600); font-size: 1rem; }
+  #publication-year {
+    justify-self: start;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid var(--color-gray-300);
+    border-radius: 0.25rem;
+    color: var(--color-gray-700);
+    font-size: 1rem;
+  }
+  .filter-options { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+  .filter-option {
+    padding: 0.25rem 0.55rem;
+    border-radius: 0.25rem;
+    color: var(--color-blue-700);
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+  .filter-option[aria-pressed="true"] {
+    background: var(--color-blue-100);
+    color: var(--color-blue-900);
+  }
+  #clear-publication-filters { margin: 0.5rem 0 0 3.5rem; }
+  .publications-page :is(a, button, select):focus-visible {
+    outline: 2px solid var(--color-blue-700);
+    outline-offset: 2px;
+  }
 
-  .publication-year { margin-bottom: 3.75rem; }
-  .year-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 0.75rem; border-bottom: 2px solid #1f2937; }
+  .publication-year { margin-bottom: 3.25rem; }
+  .year-heading { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; }
   .year-heading h2 { color: #111827; font-size: 1.75rem; line-height: 1.2; }
   .year-heading span { color: #6b7280; font-size: 0.875rem; }
-  .publication-item { padding: 1.55rem 0 1.65rem; }
-  .publication-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 1.25rem; }
-  .publication-title-row h3 { margin: 0; color: #1f2937; font-size: 1.2rem; line-height: 1.4; }
-  .publication-title-row h3 a { color: #1d4ed8; text-decoration: none; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
-  .publication-title-row h3 a:hover { color: #1e40af; text-decoration: underline; }
-  .publication-type { flex: none; margin-top: 0.15rem; padding: 0.2rem 0.5rem; border-radius: 999px; background: #f3f4f6; color: #6b7280; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.045em; line-height: 1.35; text-transform: uppercase; }
+  .year-publications { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .publication-title { margin: 0; color: #1f2937; font-size: 1.2rem; line-height: 1.4; }
+  .publication-title a { color: #1d4ed8; }
+  .publication-type { display: inline-block; }
   .publication-authors { margin-top: 0.35rem; color: #374151; font-size: 1rem; line-height: 1.55; }
   .publication-venue { margin-top: 0.15rem; color: #6b7280; font-size: 0.95rem; line-height: 1.55; }
   .publication-notes { margin-top: 0.55rem; padding-left: 0.75rem; border-left: 2px solid #dbeafe; color: #6b7280; font-size: 0.875rem; line-height: 1.5; }
   .publication-notes p + p { margin-top: 0.25rem; }
-  .publication-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.9rem; }
-  .publication-action { display: inline-flex; min-height: 2rem; align-items: center; gap: 0.35rem; padding: 0.3rem 0.6rem; border: 1px solid #d1d5db; border-radius: 0.4rem; background: #fff; color: #374151; font-family: inherit; font-size: 0.82rem; font-weight: 650; line-height: 1.2; text-decoration: none; cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease; }
-  .publication-action:hover { border-color: #93c5fd; background: #eff6ff; color: #1d4ed8; }
-  .publication-action svg { width: 0.9rem; height: 0.9rem; flex: none; stroke-width: 1.9; }
-  .detail-chevron { transition: transform 150ms ease; }
+  .publication-actions { display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; margin-top: 0.35rem; }
+  .publication-action {
+    min-height: 1.75rem;
+    color: var(--color-blue-600);
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+  .publication-actions .publication-action { display: inline-flex; align-items: center; gap: 0.2rem; }
+  .publication-title a, .publication-action, .filter-option { text-underline-offset: 0.15em; }
+  :is(.publication-title a, .publication-action, .filter-option):is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+  .detail-chevron { width: 0.85rem; height: 0.85rem; flex: none; stroke-width: 1.7; transition: transform 150ms ease; }
   .detail-toggle[aria-expanded="true"] .detail-chevron { transform: rotate(180deg); }
   .publication-detail { margin-top: 1rem; border: 1px solid #e5e7eb; border-radius: 0.65rem; background: #f9fafb; }
   .abstract-detail { padding: 1rem 1.15rem; border-left: 3px solid #93c5fd; color: #374151; font-size: 0.95rem; line-height: 1.7; }
@@ -223,13 +239,8 @@ const publicationsByYear = allYears.map(year => ({
   @media (max-width: 700px) {
     .publications-page { padding-inline: 0; }
     .publications-header h1 { font-size: 2.15rem; }
-    .publication-toolbar { padding: 1rem; }
-    .filter-row { align-items: flex-start; flex-direction: column; gap: 0.45rem; }
-    .toolbar-label { flex-basis: auto; }
-    .toolbar-footer { text-align: left; }
-    .publication-title-row { flex-direction: column; gap: 0.45rem; }
-    .publication-type { order: -1; }
-    .publication-item { padding-block: 1.35rem; }
+    .publication-toolbar { margin-bottom: 2rem; }
+    .publication-year { margin-bottom: 2.75rem; }
   }
 
   @media print {
@@ -257,7 +268,6 @@ const publicationsByYear = allYears.map(year => ({
     function updateFilterButtons(buttons, selectedValues) {
       for (const button of buttons) {
         const active = button.dataset.value === 'all' ? selectedValues.size === 0 : selectedValues.has(button.dataset.value);
-        button.classList.toggle('is-active', active);
         button.setAttribute('aria-pressed', String(active));
       }
     }
@@ -289,7 +299,7 @@ const publicationsByYear = allYears.map(year => ({
       noResults.hidden = visibleTotal !== 0;
     }
 
-    function handleChipClick(buttons, selectedValues, clickedButton) {
+    function handleFilterClick(buttons, selectedValues, clickedButton) {
       const value = clickedButton.dataset.value;
       if (value === 'all') selectedValues.clear();
       else if (selectedValues.has(value)) selectedValues.delete(value);
@@ -298,8 +308,8 @@ const publicationsByYear = allYears.map(year => ({
       applyFilters();
     }
 
-    for (const button of typeButtons) button.addEventListener('click', () => handleChipClick(typeButtons, selectedTypes, button));
-    for (const button of topicButtons) button.addEventListener('click', () => handleChipClick(topicButtons, selectedTopics, button));
+    for (const button of typeButtons) button.addEventListener('click', () => handleFilterClick(typeButtons, selectedTypes, button));
+    for (const button of topicButtons) button.addEventListener('click', () => handleFilterClick(topicButtons, selectedTopics, button));
     yearSelect.addEventListener('change', applyFilters);
 
     clearButton.addEventListener('click', () => {
