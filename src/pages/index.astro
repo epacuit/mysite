@@ -115,7 +115,7 @@ const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md'
 
     <div class="updates grid grid-cols-1 gap-8 mb-12">
 		 <div>
-        <h2 class="text-3xl mb-4">Recent Publications</h2>
+        <h2 class="text-3xl mb-4">Selected Publications</h2>
         {frontPagePubs.length > 0 ? (
           <ul class="space-y-4">
             {frontPagePubs.map((pub) => {
@@ -157,6 +157,9 @@ const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md'
         ) : (
           <p class="text-gray-700">Coming soon...</p>
         )}
+        <p class="mt-4 text-base">
+          <a href="/publications" class="text-blue-600 hover:underline focus-visible:underline">View all publications</a>
+        </p>
       </div>
       		<div>
 			<h2 class="text-3xl mb-4">Announcements</h2>
