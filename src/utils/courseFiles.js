@@ -12,6 +12,12 @@ export function getCourseWebsite(data) {
   return first?.www || first?.link || null;
 }
 
+export function getSyllabusLabel(syllabusSemester, displayedSemester) {
+  return syllabusSemester && syllabusSemester !== displayedSemester
+    ? `Syllabus (${syllabusSemester})`
+    : 'Syllabus';
+}
+
 export function getTeachingSemesters(today = new Date()) {
   const year = today.getFullYear();
   return today.getMonth() >= 4

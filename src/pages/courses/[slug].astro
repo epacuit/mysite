@@ -5,7 +5,7 @@ import path from 'path';
 import fs from 'fs/promises';
 import matter from 'gray-matter';
 import { marked } from 'marked';
-import { getCourseWebsite, getCourseFileUrl } from '../../utils/courseFiles.js';
+import { getCourseWebsite, getCourseFileUrl, getSyllabusLabel } from '../../utils/courseFiles.js';
 
 export const prerender = true;
 
@@ -41,7 +41,9 @@ marked.setOptions({
 
 // Convert markdown content to HTML if there's any
 const htmlContent = content ? marked(content) : '';
-const syllabusUrl = getCourseFileUrl(data.syllabus?.[0]?.file);
+const website = getCourseWebsite(data);
+const syllabus = data.syllabus?.[0];
+const syllabusUrl = getCourseFileUrl(syllabus?.file);
 ---
 
 <Layout title={`${data.title} - Eric Pacuit`} activePage="teaching">
@@ -59,46 +61,24 @@ const syllabusUrl = getCourseFileUrl(data.syllabus?.[0]?.file);
     <!-- Course Header -->
     <header class="mb-8">
       <h1 class="text-4xl mb-2">{data.title}</h1>
-      {data.course_number && (
-        <p class="text-xl text-gray-600 mb-2">{data.course_number}{data.current_semester &&(<span>, {data.current_semester}</span>)}</p>
+      {(data.course_number || data.current_semester) && (
+        <p class="text-xl text-gray-600">{[data.course_number, data.current_semester].filter(Boolean).join(', ')}</p>
+      )}
+      {(website || syllabusUrl || data.links?.length > 0) && (
+        <div class="course-resource-links">
+          {website && (
+            <a class="primary-resource" href={website} target="_blank" rel="noopener noreferrer">Course website</a>
+          )}
+          {syllabusUrl && <a href={syllabusUrl}>{getSyllabusLabel(syllabus.sem, data.current_semester)}</a>}
+          {(data.links || []).map(link => <a href={link.url}>{link.label}</a>)}
+        </div>
       )}
     </header>
-
-    <!-- Course Resources -->
-    <section class="mb-8">
-      <div class="course-resource-links">
-        {getCourseWebsite(data) && (
-          <a href={getCourseWebsite(data)}
-             target="_blank" 
-             rel="noopener noreferrer"
-             class="course-resource-link course-resource-link--primary">
-            <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-            </svg>
-            Course website
-          </a>
-        )}
-        {syllabusUrl && (
-          <a href={syllabusUrl}
-             class="course-resource-link course-resource-link--secondary">
-            <svg aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-                    d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-            </svg>
-            Syllabus ({data.syllabus[0].sem})
-          </a>
-        )}
-        {(data.links || []).map(link => (
-          <a class="course-resource-link course-resource-link--secondary" href={link.url}>{link.label}</a>
-        ))}
-      </div>
-    </section>
 
     <!-- Course Content (includes description and any additional content) -->
     {htmlContent && (
       <section class="mb-8">
-        <div class="prose prose-lg max-w-none" set:html={htmlContent} />
+        <div class="course-description" set:html={htmlContent} />
       </section>
     )}
 
@@ -106,23 +86,16 @@ const syllabusUrl = getCourseFileUrl(data.syllabus?.[0]?.file);
     {data.past_semesters && data.past_semesters.length > 0 && (
       <section class="mb-8">
         <h2 class="text-2xl mb-4">Past Semesters</h2>
-        <p>
-          {data.past_semesters.map((past, index) => (
-            <span>
-              {index > 0 && <span class="mx-2">•</span>}
+        <ul class="flex flex-wrap gap-x-4 gap-y-1">
+          {data.past_semesters.map(past => (
+            <li class="whitespace-nowrap">
               {past.www ? (
-                <a href={past.www} 
-                   target="_blank" 
-                   rel="noopener noreferrer"
-                   class="text-blue-600 hover:underline">
-                  {past.sem}
-                </a>
-              ) : (
-                <span>{past.sem}</span>
-              )}
-            </span>
+                <a href={past.www} target="_blank" rel="noopener noreferrer"
+                   class="text-blue-600 hover:underline focus-visible:underline">{past.sem}</a>
+              ) : past.sem}
+            </li>
           ))}
-        </p>
+        </ul>
       </section>
     )}
 
@@ -135,88 +108,38 @@ const syllabusUrl = getCourseFileUrl(data.syllabus?.[0]?.file);
   </div>
 </Layout>
 
-<style is:global>
+<style>
   .course-resource-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.75rem;
+    align-items: baseline;
+    gap: 0.5rem 1.75rem;
+    margin-top: 0.75rem;
+    font-size: 1rem;
+  }
+  .course-resource-links a {
+    color: var(--color-blue-600);
+    text-underline-offset: 0.15em;
+  }
+  .course-resource-links a:is(:hover, :focus-visible) { text-decoration: underline; }
+  .course-resource-links .primary-resource {
+    padding: 0.25rem 0.55rem;
+    border-radius: 0.25rem;
+    background: var(--color-blue-100);
+    color: var(--color-blue-900);
   }
 
-  .course-resource-link {
-    display: inline-flex;
-    min-height: 2.75rem;
-    align-items: center;
-    gap: 0.625rem;
-    padding: 0.625rem 1rem;
-    border: 1px solid transparent;
-    border-radius: 0.5rem;
-    font-size: 1.0625rem;
-    font-weight: 600;
-    line-height: 1.25;
-    text-decoration: none;
-    box-shadow: 0 1px 2px rgb(15 23 42 / 0.06);
-    transition:
-      background-color 150ms ease,
-      border-color 150ms ease,
-      color 150ms ease,
-      box-shadow 150ms ease,
-      transform 150ms ease;
-  }
-
-  .course-resource-link svg {
-    width: 1.125rem;
-    height: 1.125rem;
-    flex: none;
-  }
-
-  .course-resource-link:hover {
-    transform: translateY(-1px);
-  }
-
-  .course-resource-link:focus-visible {
-    outline: 3px solid rgb(147 197 253 / 0.8);
-    outline-offset: 3px;
-  }
-
-  .course-resource-link--primary {
-    border-color: #2563eb;
-    background: #2563eb;
-    color: #ffffff;
-  }
-
-  .course-resource-link--primary:hover {
-    border-color: #1d4ed8;
-    background: #1d4ed8;
-    box-shadow: 0 4px 10px rgb(37 99 235 / 0.2);
-  }
-
-  .course-resource-link--secondary {
-    border-color: #d1d5db;
-    background: #ffffff;
-    color: #374151;
-  }
-
-  .course-resource-link--secondary:hover {
-    border-color: #93c5fd;
-    background: #eff6ff;
-    color: #1d4ed8;
-    box-shadow: 0 4px 10px rgb(15 23 42 / 0.08);
-  }
-
-  .prose p {
-    margin-bottom: 1rem;
-  }
-  .prose p:last-child {
-    margin-bottom: 0;
-  }
-  .prose h2, .prose h3 {
+  .course-description { max-width: 68ch; }
+  .course-description :global(p),
+  .course-description :global(ul),
+  .course-description :global(ol) { margin-bottom: 1rem; }
+  .course-description :global(p:last-child) { margin-bottom: 0; }
+  .course-description :global(h2), .course-description :global(h3) {
     margin-top: 1.5rem;
     margin-bottom: 0.75rem;
   }
-  .prose ul, .prose ol {
-    margin-bottom: 1rem;
-  }
-  .prose li {
-    margin-bottom: 0.25rem;
-  }
+  .course-description :global(ul), .course-description :global(ol) { padding-inline-start: 1.5em; }
+  .course-description :global(ul) { list-style-type: disc; }
+  .course-description :global(ol) { list-style-type: decimal; }
+  .course-description :global(li + li) { margin-top: 0.25rem; }
 </style>

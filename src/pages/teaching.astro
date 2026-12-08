@@ -5,7 +5,7 @@ import Papa from 'papaparse';
 import fs from 'fs/promises';
 import path from 'path';
 import matter from 'gray-matter';
-import { getTeachingSemesters, getCourseWebsite, getCourseFileUrl } from '../utils/courseFiles.js';
+import { getTeachingSemesters, getCourseWebsite, getCourseFileUrl, getSyllabusLabel } from '../utils/courseFiles.js';
 
 // Read all course markdown files from data/courses
 const coursesDir = path.join(process.cwd(), 'data', 'courses');
@@ -73,43 +73,28 @@ const pastCoursesBySchool = pastCourses.reduce((acc, course) => {
             {semCourses.length > 0 ? (
               <ul class="space-y-4">
                 {semCourses.map((course) => {
-                  const syllabusUrl = getCourseFileUrl(course.data.syllabus?.[0]?.file);
+                  const website = getCourseWebsite(course.data);
+                  const syllabus = course.data.syllabus?.[0];
+                  const syllabusUrl = getCourseFileUrl(syllabus?.file);
                   return (
-                  <li>
-                    <h3 class="text-lg mb-2">{course.data.title}</h3>
-                    <div class="flex flex-wrap gap-3">
-                      {syllabusUrl && (
-                        <a href={syllabusUrl}
-                           class="inline-flex items-center px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded text-sm">
-                          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-                                  d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
-                          </svg>
-                          Syllabus ({course.data.syllabus[0].sem})
+                    <li>
+                      <h3 class="text-lg">
+                        <a href={`/courses/${course.slug}`} class="text-blue-700 hover:underline focus-visible:underline">
+                          {course.data.title}
                         </a>
+                      </h3>
+                      {(website || syllabusUrl) && (
+                        <div class="current-course-links">
+                          {website && <a href={website} target="_blank" rel="noopener noreferrer">Course website</a>}
+                          {syllabusUrl && (
+                            <span class="syllabus-link">
+                              {website && <span aria-hidden="true" class="text-gray-500">·</span>}
+                              <a href={syllabusUrl}>{getSyllabusLabel(syllabus.sem, sem)}</a>
+                            </span>
+                          )}
+                        </div>
                       )}
-                      {getCourseWebsite(course.data) && (
-                        <a href={getCourseWebsite(course.data)}
-                           target="_blank" 
-                           rel="noopener noreferrer"
-                           class="inline-flex items-center px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded text-sm">
-                          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-                                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
-                          </svg>
-                          Course website
-                        </a>
-                      )}
-                      <a href={`/courses/${course.slug}`} 
-                         class="inline-flex items-center px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded text-sm">
-                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                        </svg>
-                        Course Description
-                      </a>
-                    </div>
-                  </li>
+                    </li>
                   );
                 })}
               </ul>
@@ -201,3 +186,24 @@ const pastCoursesBySchool = pastCourses.reduce((acc, course) => {
     </section>
   </div>
 </Layout>
+
+<style>
+  .current-course-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.75rem;
+    margin-top: 0.3rem;
+    font-size: 1rem;
+  }
+  .syllabus-link {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+  .current-course-links a {
+    color: var(--color-blue-600);
+    text-underline-offset: 0.15em;
+  }
+  .current-course-links a:is(:hover, :focus-visible) { text-decoration: underline; }
+</style>

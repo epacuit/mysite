@@ -7,6 +7,9 @@ current_semester: Fall 2025
 website:
   - sem: Fall 2025
     www: https://umd.instructure.com/courses/1391343
+links:
+  - label: Public course materials
+    url: https://phpe400.info/
 syllabus:
   - sem: Fall 2025
     file: syl-methods-ppe-v5.pdf
