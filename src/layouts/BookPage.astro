@@ -65,7 +65,7 @@ const { book, description, cover, coverWidth, coverHeight } = Astro.props;
   }
   .book-page :global(a:is(:hover, :focus-visible)) { text-decoration: underline; }
   .book-text { line-height: 1.6; }
-  .book-text :global(section + section) { margin-top: 2.25rem; }
+  .book-text > :global(section ~ section) { margin-top: 2.25rem; }
   .book-text :global(h2) {
     margin-bottom: 0.8rem;
     font-size: 1.5rem;
