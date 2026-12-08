@@ -10,6 +10,7 @@ citation: Paolo Galeazzi, Eric Pacuit, Olivier Roy (2026). Epistemic Game
   Theory, Cambridge University Press
 publisher: Cambridge University Press
 website: https://pacuit.org/books/epistemic-game-theory/
+website_note: Online appendix, lecture slides, and related reading.
 links:
   - label: Online appendix (PDF)
     url: https://drupal-s3fs-prod.s3.eu-west-1.amazonaws.com/resources/Appendix_2.pdf
@@ -18,9 +19,10 @@ tags:
   - Game Theory
 front_page: true
 frontpage_data:
-  - icon: link
-    short_blurb: "With Paolo Galeazzi and Olivier Roy. Cambridge University Press, 2026. [Book page](/books/epistemic-game-theory/)"
-    use_publisher_link: true
+  - icon: none
+    short_blurb: With Paolo Galeazzi and Olivier Roy. Cambridge University Press, 2026.
+    use_website_link: true
+    use_publisher_link: false
     use_preprint_link: false
 abstract: >
   This Element situates epistemic game theory at the intersection of decision

@@ -158,6 +158,11 @@ content:
         type: string
         description: Full https:// URL for a related project page.
 
+      - name: website_note
+        label: Website note
+        type: string
+        description: Optional text shown beside the website link in the bibliography.
+
       - name: links
         label: Additional links
         type: object
@@ -233,6 +238,11 @@ content:
 
           - name: use_publisher_link
             label: Link title to publisher or DOI
+            type: boolean
+            default: false
+
+          - name: use_website_link
+            label: Link title to book or project website
             type: boolean
             default: false
 

@@ -117,17 +117,22 @@ function getPublicationResources(pub) {
     { label: 'Publisher', url: data.publisherlink },
     { label: 'Preprint', url: data.preprintlink },
     { label: 'Code', url: data.code },
-    { label: data.type === 'book' ? 'Book page' : 'Website', url: data.website },
+    { label: data.type === 'book' ? 'Book website' : 'Website', url: data.website, note: cleanText(data.website_note) },
     ...(data.links || []),
   ].filter(resource => resource?.url && resource?.label);
 }
 
 function getHomepageLink(pub) {
   const data = pub.frontmatter.frontpage_data?.[0];
+  if (data?.use_website_link && pub.frontmatter.website) return pub.frontmatter.website;
   if (data?.use_publisher_link && pub.frontmatter.publisherlink) return pub.frontmatter.publisherlink;
   if (data?.use_preprint_link && pub.frontmatter.preprintlink) return pub.frontmatter.preprintlink;
   if (data?.icon === 'pdf') return getPdfUrl(pub);
   return null;
+}
+
+function resourceHref(url, siteOrigin) {
+  return url?.startsWith(siteOrigin + '/') ? url.slice(siteOrigin.length) : url;
 }
 
 function publicationAnchor(file) {
@@ -135,4 +140,4 @@ function publicationAnchor(file) {
 }
 
 export { cleanText, generateBibtex, getHomepageLink, getPdfUrl, getPublicationDetails,
-  getPublicationResources, processMarkdown, publicationAnchor, topicOptions, typeLabels, typeOptions };
+  getPublicationResources, processMarkdown, publicationAnchor, resourceHref, topicOptions, typeLabels, typeOptions };

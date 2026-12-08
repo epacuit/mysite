@@ -1,14 +1,10 @@
 ---
 import { cleanText, generateBibtex, getPdfUrl, getPublicationDetails, getPublicationResources,
-  processMarkdown, publicationAnchor, topicOptions, typeOptions } from '../utils/publications.js';
+  processMarkdown, publicationAnchor, resourceHref, topicOptions, typeOptions } from '../utils/publications.js';
 import Layout from '../layouts/Layout.astro';
 
 const publications = Object.values(import.meta.glob('../../data/pubs/**/*.md', { eager: true }));
 const siteOrigin = (Astro.site ?? Astro.url).origin;
-
-function resourceHref(url: string) {
-  return url.startsWith(siteOrigin + '/') ? url.slice(siteOrigin.length) : url;
-}
 
 const sortedPubs = publications.sort((a, b) => {
   const yearDifference = Number(b.frontmatter.year) - Number(a.frontmatter.year);
@@ -105,6 +101,13 @@ const publicationsByYear = allYears.map(year => ({
                   <p class="publication-authors">{frontmatter.authors}</p>
                   <p class="publication-venue" set:html={getPublicationDetails(frontmatter)}></p>
 
+                  {resources.filter(resource => resource.note).map(resource => (
+                    <p class="publication-venue">
+                      <a class="publication-action" href={resourceHref(resource.url, siteOrigin)}>{resource.label}</a>
+                      {' · '}{resource.note}
+                    </p>
+                  ))}
+
                   {additionalData.length > 0 && (
                     <div class="publication-notes">
                       {additionalData.map(item => <p set:html={processMarkdown(item)}></p>)}
@@ -112,8 +115,8 @@ const publicationsByYear = allYears.map(year => ({
                   )}
 
                   <div class="publication-actions">
-                    {resources.map(resource => (
-                      <a class="publication-action" href={resourceHref(resource.url)} target="_blank" rel="noopener noreferrer">
+                    {resources.filter(resource => !resource.note).map(resource => (
+                      <a class="publication-action" href={resourceHref(resource.url, siteOrigin)} target="_blank" rel="noopener noreferrer">
                         {resource.label}
                       </a>
                     ))}

@@ -1,5 +1,5 @@
 ---
-import { getHomepageLink } from '../utils/publications.js';
+import { getHomepageLink, resourceHref } from '../utils/publications.js';
 import Layout from '../layouts/Layout.astro';
 import {
   getVisibleAnnouncements,
@@ -119,7 +119,7 @@ const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md'
         {frontPagePubs.length > 0 ? (
           <ul class="space-y-4">
             {frontPagePubs.map((pub) => {
-              const link = getHomepageLink(pub);
+              const link = resourceHref(getHomepageLink(pub), (Astro.site ?? Astro.url).origin);
               const data = pub.frontmatter.frontpage_data?.[0];
               const title = pub.frontmatter.title.trimEnd();
               const lastWordStart = title.search(/\S+$/u);
@@ -127,7 +127,7 @@ const featuredCourses = Object.values(import.meta.glob('../../data/courses/*.md'
               return (
                 <li class="leading-snug">
                   {link ? (
-                    <a href={link} target="_blank" rel="noopener noreferrer" class="entry-title text-blue-700 hover:underline">
+                    <a href={link} target={data?.use_website_link ? undefined : '_blank'} rel="noopener noreferrer" class="entry-title text-blue-700 hover:underline">
                       {data?.icon === 'link' || data?.icon === 'pdf' ? (
                         <>
                           {title.slice(0, lastWordStart)}
