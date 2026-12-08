@@ -22,11 +22,11 @@ export const prerender = true;
     <li><a href="#lecture-slides">Lecture slides</a></li>
   </Fragment>
 
-  <section aria-label="About the book">
-    <p>What should I do when my best choice depends on yours, and your choice depends on what you think I will do? In this book, we ask what assumptions about players’ beliefs and rationality underlie familiar predictions in game theory.</p>
-    <p>We examine Nash equilibrium and rationalizability, the interpretation of mixed strategies, and how players reason in games that unfold over time. We also consider correlated beliefs and experiments on how many steps of reasoning people actually use.</p>
-    <p>The online appendix expands the background on decision theory, games, and beliefs. It includes a worked example showing how to interpret a mixed-strategy equilibrium in terms of players’ beliefs.</p>
-  </section>
+  {book.abstract && (
+    <section aria-label="Abstract">
+      <p>{book.abstract.trim()}</p>
+    </section>
+  )}
 
   <LectureSlides decks={parse(slideList)} base="/books/epistemic-game-theory/slides/" />
 
