@@ -1,4 +1,5 @@
 ---
+// src/pages/teaching.astro
 import Layout from '../layouts/Layout.astro';
 import Papa from 'papaparse';
 import fs from 'fs/promises';
@@ -6,38 +7,50 @@ import path from 'path';
 import matter from 'gray-matter';
 import { getTeachingSemesters, getCourseWebsite, getCourseFileUrl } from '../utils/courseFiles.js';
 
+// Read all course markdown files from data/courses
 const coursesDir = path.join(process.cwd(), 'data', 'courses');
-const currentSemesters = getTeachingSemesters();
+const courseFileNames = await fs.readdir(coursesDir);
 const courses = [];
 
-for (const filename of await fs.readdir(coursesDir)) {
-  if (!filename.endsWith('.md')) continue;
-  const { data } = matter(await fs.readFile(path.join(coursesDir, filename), 'utf8'));
-  const semester = currentSemesters.includes(data.current_semester) ? data.current_semester : null;
-  const website = semester ? getCourseWebsite(data) : null;
-  const syllabus = semester ? data.syllabus?.[0] : null;
-  const isCanvas = website && URL.canParse(website) && new URL(website).hostname.endsWith('.instructure.com');
-
-  courses.push({
-    data,
-    slug: filename.slice(0, -3),
-    semester,
-    website,
-    websiteLabel: isCanvas ? 'Canvas' : 'Course website',
-    syllabusUrl: getCourseFileUrl(syllabus?.file),
-    syllabusLabel: syllabus?.sem && syllabus.sem !== semester ? `Syllabus (${syllabus.sem})` : 'Syllabus',
-  });
+for (const fileName of courseFileNames) {
+  if (fileName.endsWith('.md')) {
+    const filePath = path.join(coursesDir, fileName);
+    const fileContent = await fs.readFile(filePath, 'utf8');
+    const { data, content } = matter(fileContent);
+    const slug = fileName.replace('.md', '');
+    
+    courses.push({
+      slug: slug,
+      data: data,
+      content: content
+    });
+  }
 }
 
-courses.sort((a, b) => (a.data.course_number || '').localeCompare(b.data.course_number || '', undefined, { numeric: true }));
-const courseGroups = ['Undergraduate', 'Graduate'].map(level => ({
-  level,
-  courses: courses.filter(course => course.data.level.includes(level)),
-}));
+// Separate undergraduate and graduate courses
+const undergradCourses = courses.filter(c => c.data.level.includes('Undergraduate'));
+const gradCourses = courses.filter(c => c.data.level.includes('Graduate'));
 
+// Sort courses by course number string (e.g., "PHIL 170", "PHIL 171", "PHIL 271")
+const sortByCourseNumber = (a, b) => {
+  const courseA = a.data.course_number || '';
+  const courseB = b.data.course_number || '';
+  return courseA.localeCompare(courseB, undefined, { numeric: true });
+};
+
+undergradCourses.sort(sortByCourseNumber);
+gradCourses.sort(sortByCourseNumber);
+
+// Get current semester based on date
+const currentSemesters = getTeachingSemesters();
+
+// Read past courses CSV
 const csvPath = path.join(process.cwd(), 'data', 'past_courses.csv');
 const csvContent = await fs.readFile(csvPath, 'utf8');
-const { data: pastCourses } = Papa.parse(csvContent, { header: true, skipEmptyLines: true });
+const pastCoursesData = Papa.parse(csvContent, { header: true, skipEmptyLines: true });
+const pastCourses = pastCoursesData.data;
+
+// Group past courses by school
 const pastCoursesBySchool = pastCourses.reduce((acc, course) => {
   const school = course.school || 'Other';
   if (!acc[school]) acc[school] = [];
@@ -46,46 +59,140 @@ const pastCoursesBySchool = pastCourses.reduce((acc, course) => {
 }, {});
 ---
 
-<Layout title="Teaching" activePage="teaching">
+<Layout title="Teaching - Eric Pacuit" activePage="teaching">
   <div class="max-w-4xl mx-auto">
-    <h1 class="text-4xl mb-8">Teaching</h1>
-
-    {courseGroups.map(group => group.courses.length > 0 && (
-      <section class="mb-12">
-        <h2 class="text-2xl mb-4">{group.level} courses</h2>
-        <ul class="space-y-3">
-          {group.courses.map(course => (
-            <li>
-              <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-                <a class="entry-title" href={`/courses/${course.slug}`}>{course.data.title}</a>
-                <span class="text-base text-gray-600">
-                  {[course.data.course_number, course.semester].filter(Boolean).join(' · ')}
-                </span>
-              </div>
-              {(course.syllabusUrl || course.website) && (
-                <div class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-base">
-                  {course.syllabusUrl && <a href={course.syllabusUrl}>{course.syllabusLabel}</a>}
-                  {course.website && <a href={course.website} target="_blank" rel="noopener noreferrer">{course.websiteLabel}</a>}
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
-
+    <!-- Current Courses -->
     <section class="mb-12">
-      <h2 class="text-2xl mb-6">Courses taught elsewhere</h2>
+      <h1 class="text-4xl mb-8">Current Courses</h1>
+      
+      {currentSemesters.map((sem) => {
+        const semCourses = courses.filter(c => c.data.current_semester === sem);
+        return (
+          <div class="mb-8">
+            <h2 class="text-2xl mb-4">{sem}</h2>
+            {semCourses.length > 0 ? (
+              <ul class="space-y-4">
+                {semCourses.map((course) => {
+                  const syllabusUrl = getCourseFileUrl(course.data.syllabus?.[0]?.file);
+                  return (
+                  <li>
+                    <h3 class="text-lg mb-2">{course.data.title}</h3>
+                    <div class="flex flex-wrap gap-3">
+                      {syllabusUrl && (
+                        <a href={syllabusUrl}
+                           class="inline-flex items-center px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded text-sm">
+                          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                  d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                          </svg>
+                          Syllabus ({course.data.syllabus[0].sem})
+                        </a>
+                      )}
+                      {getCourseWebsite(course.data) && (
+                        <a href={getCourseWebsite(course.data)}
+                           target="_blank" 
+                           rel="noopener noreferrer"
+                           class="inline-flex items-center px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded text-sm">
+                          <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                  d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                          </svg>
+                          Course Website
+                        </a>
+                      )}
+                      <a href={`/courses/${course.slug}`} 
+                         class="inline-flex items-center px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded text-sm">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                        Course Description
+                      </a>
+                    </div>
+                  </li>
+                  );
+                })}
+              </ul>
+            ) : (
+              <p class="text-gray-600 italic">I'll link to my courses for this semester soon!</p>
+            )}
+          </div>
+        );
+      })}
+    </section>
+
+    <!-- UMD Courses -->
+    <section class="mb-12">
+      <h2 class="text-3xl mb-6">University of Maryland Courses</h2>
+      
+      <!-- Undergraduate Courses -->
+      {undergradCourses.length > 0 && (
+        <div class="mb-8">
+          <h3 class="text-xl mb-4">Undergraduate</h3>
+          <ul class="space-y-3">
+            {undergradCourses.map((course) => (
+              <li>
+                <div class="flex items-baseline gap-2">
+                  {course.data.course_number && (
+                    <span class="text-gray-600 font-mono text-sm">{course.data.course_number}</span>
+                  )}
+                  <a href={`/courses/${course.slug}`} 
+                     class="entry-title text-blue-600 hover:underline">
+                    {course.data.title}
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <!-- Graduate Courses -->
+      {gradCourses.length > 0 && (
+        <div class="mb-8">
+          <h3 class="text-xl mb-4">Graduate</h3>
+          <ul class="space-y-3">
+            {gradCourses.map((course) => (
+              <li>
+                <div class="flex items-baseline gap-2">
+                  {course.data.course_number && (
+                    <span class="text-gray-600 font-mono text-sm">{course.data.course_number}</span>
+                  )}
+                  <a href={`/courses/${course.slug}`} 
+                     class="entry-title text-blue-600 hover:underline">
+                    {course.data.title}
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+
+    <!-- Previous Courses -->
+    <section class="mb-12">
+      <h2 class="text-3xl mb-6">Previous Courses</h2>
       {Object.entries(pastCoursesBySchool).map(([school, schoolCourses]) => (
         <div class="mb-8">
-          <h3 class="text-xl mb-3">{school}</h3>
+          <h3 class="text-xl mb-4">{school}</h3>
           <ul class="space-y-3">
-            {schoolCourses.map(course => (
+            {schoolCourses.map((course) => (
               <li>
-                {course.website ? (
-                  <a class="entry-title" href={course.website} target="_blank" rel="noopener noreferrer">{course.name}</a>
-                ) : <span class="entry-title">{course.name}</span>}
-                {course.description && <p>{course.description}</p>}
+                <div class="mb-1">
+                  <div class="entry-title">{course.name}</div>
+                  {course.description && (
+                    <div class="mb-1">{course.description}</div>
+                  )}
+                  {course.website && (
+                    <a href={course.website} 
+                       target="_blank" 
+                       rel="noopener noreferrer"
+                       class="text-blue-600 hover:underline">
+                      website
+                    </a>
+                  )}
+                </div>
               </li>
             ))}
           </ul>
@@ -94,8 +201,3 @@ const pastCoursesBySchool = pastCourses.reduce((acc, course) => {
     </section>
   </div>
 </Layout>
-
-<style>
-  a { color: var(--color-blue-600); text-underline-offset: 0.15em; }
-  a:hover, a:focus-visible { text-decoration: underline; }
-</style>
