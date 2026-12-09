@@ -17,7 +17,7 @@ links:
 publisherlink: https://www.cambridge.org/core/elements/abs/epistemic-game-theory/C734BC3775DEBD656DC7E113DD18392E
 tags:
   - Game Theory
-front_page: true
+front_page: false
 frontpage_data:
   - icon: none
     short_blurb: With Paolo Galeazzi and Olivier Roy. Cambridge University Press, 2026.
